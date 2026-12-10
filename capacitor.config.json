@@ -1,10 +1,5 @@
 {
   "appId": "com.hasnain.gullycricket",
   "appName": "Gully Cricket Mashina’s",
-  "webDir": "www",
-  "plugins": {
-    "CapacitorAssets": {
-      "iconPath": "assets/icon.png"
-    }
-  }
+  "webDir": "www"
 }
