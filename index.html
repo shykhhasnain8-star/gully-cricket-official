@@ -1204,6 +1204,11 @@ async function setupPushNotifications(){
  if(!push)return;
  try{
   push.addListener('pushNotificationReceived',n=>toast([n.title,n.body].filter(Boolean).join(' - ')));
+  push.addListener('registration',async t=>{
+   try{if(await ensureAnonAuth())await fbDb.ref('pushTokens/'+t.value).set(Date.now());}
+   catch(e){console.warn('Push token:',e);}
+  });
+  push.addListener('registrationError',e=>console.warn('Push registration:',e));
   let perm=await push.checkPermissions();
   if(perm.receive!=='granted')perm=await push.requestPermissions();
   if(perm.receive==='granted')await push.register();

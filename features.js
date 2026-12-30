@@ -303,3 +303,37 @@ function labels(){
 function adminOnly(){panes[2].querySelectorAll('[data-admin]').forEach(b=>b.style.display=isAdmin()?'':'none');}
 if(fbAuth)fbAuth.onAuthStateChanged(adminOnly);
 labels();adminOnly();openTab(0);renderExtras();
+
+// ---------- admin notifications ----------
+$('admin').querySelector('.card').insertAdjacentHTML('beforebegin',`<div class="card"><h3>Send notification</h3>
+ <div class="field"><label>TITLE</label><input id="ntTitle" maxlength="100"></div>
+ <div class="field"><label>MESSAGE</label><textarea id="ntBody" rows="3" maxlength="500" style="width:100%"></textarea></div>
+ <button class="secondary" id="ntTop" style="width:100%;margin-bottom:8px">Fill top scorer message</button>
+ <button class="primary" id="ntSend" style="width:100%">Send to all phones</button>
+ <div class="field" style="margin-top:12px"><label>SERVER LINK (ONE TIME SETUP)</label><input id="ntUrl" placeholder="https://script.google.com/macros/s/.../exec"></div>
+ <button class="outline" id="ntSave" style="width:100%">Save link</button></div>`);
+const validServer=u=>/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u||'');
+const baseFill=fillAdminExtras;
+window.fillAdminExtras=function(){baseFill();$('ntUrl').value=appUi.pushUrl||'';};
+$('ntSave').onclick=()=>{const url=$('ntUrl').value.trim();if(!validServer(url))return toast('Paste the link ending in /exec');adminWrite('pushUrl',url,'Link saved');};
+$('ntTop').onclick=()=>{
+ const top=Object.values(appUi.leaderboard?.rows||{})[0]||getCareerStats().filter(s=>s.matches).sort((a,b)=>b.runs-a.runs)[0];
+ if(!top)return toast('No stats yet');
+ $('ntTitle').value='🏆 Top Scorer';
+ $('ntBody').value=`${top.name} is on top with ${top.runs} runs. Come and see!`;
+};
+$('ntSend').onclick=async()=>{
+ const title=$('ntTitle').value.trim(),body=$('ntBody').value.trim();
+ if(!isAdmin())return toast('Admin account only');
+ if(!validServer(appUi.pushUrl))return toast('Save the server link first');
+ if(!title||!body)return toast('Enter a title and message');
+ $('ntSend').disabled=true;
+ try{
+  const idToken=await fbAuth.currentUser.getIdToken();
+  const res=await fetch(appUi.pushUrl,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({idToken,title,body})});
+  const out=await res.json();
+  if(out.error)throw new Error(out.error);
+  toast(`Sent to ${out.sent} phones${out.failed?`, ${out.failed} failed`:''}`);
+ }catch(e){console.warn('Notify:',e);toast(e.message||'Could not send');}
+ finally{$('ntSend').disabled=false;}
+};
