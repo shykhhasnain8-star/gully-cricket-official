@@ -265,12 +265,12 @@ footer{text-align:center;color:#aaa;font-size:11px;padding:25px 0 5px}
 <section id="home" class="screen active">
  <div class="hero"><span class="badge">WELCOME</span><h1>Ready for a match?</h1><p>Set your teams, win the toss and start scoring your gully cricket match offline or live.</p></div>
  <img id="bannerImage" alt="" style="display:none;width:100%;border-radius:18px;margin-bottom:10px">
- <div class="card" id="noticeCard" style="display:none"><b>⚠️ Notice</b><p id="noticeText" style="white-space:pre-wrap"></p></div>
+ <div class="card" id="noticeCard" style="display:none"><b>Notice</b><p id="noticeText" style="white-space:pre-wrap"></p></div>
  <div class="card" id="announcementCard" style="display:none"><h3 id="announcementTitle"></h3><p class="muted" id="announcementMessage" style="white-space:pre-wrap"></p><a id="announcementLink" target="_blank" rel="noopener">Open link</a></div>
  <div class="card" id="pollCard" style="display:none"><h3 id="pollQuestion"></h3><div id="pollOptions"></div></div>
  <button class="secondary" id="tourButton" style="display:none;width:100%;margin-bottom:10px" onclick="show('tournament')"></button>
  <div id="customButtons"></div>
- <button class="secondary" id="leaderButton" style="display:none;width:100%;margin-bottom:10px" onclick="show('leaderboard')">🏆 Top Scorers</button>
+ <button class="secondary" id="leaderButton" style="display:none;width:100%;margin-bottom:10px" onclick="show('leaderboard')">Top Scorers</button>
  <button class="primary" id="adminButton" style="display:none;width:100%;margin-bottom:10px" onclick="openAdmin()">Admin Panel</button>
  <div class="card account-card"><div><b id="accountStatus">Player account · Guest</b><p class="muted" id="accountHint">Sign in to back up your players and career</p></div><button class="primary" id="accountButton" onclick="googleAccountAction()">Google Sign-In</button></div>
  <div class="grid">
@@ -289,7 +289,7 @@ footer{text-align:center;color:#aaa;font-size:11px;padding:25px 0 5px}
  </div>
  <div class="grid" style="margin-top:10px">
   <button class="outline wide" style="grid-column:span 2" onclick="show('appSupport')">App Support</button>
-  <button class="outline wide" style="grid-column:span 2" onclick="show('settings')">⚙️ Settings</button>
+  <button class="outline wide" style="grid-column:span 2" onclick="show('settings')">Settings</button>
  </div>
  <div class="card"><h3>Quick guide</h3><p class="muted">Score offline anytime. Tap Watch Live Match with a Match ID or link to follow live scorecards, or start a live match as scorer to share updates in real time.</p></div>
 </section>
@@ -436,7 +436,7 @@ footer{text-align:center;color:#aaa;font-size:11px;padding:25px 0 5px}
    <div class="ball-track" id="thisOverBalls"><span class="muted" style="color:#888">No balls bowled yet</span></div>
   </div>
  </div>
- <div class="card"><div class="row"><div><h3 id="strikerName"><span class="bat-indicator">🏏</span> Batsman 1</h3><div class="muted">STRIKER · <span id="strikerStats">0 (0)</span></div></div><div style="text-align:right"><h3 id="nonStrikerName">Batsman 2</h3><div class="muted">NON-STRIKER · <span id="nonStats">0 (0)</span></div></div></div></div>
+ <div class="card"><div class="row"><div><h3 id="strikerName"><span class="bat-indicator"></span>Batsman 1</h3><div class="muted">STRIKER · <span id="strikerStats">0 (0)</span></div></div><div style="text-align:right"><h3 id="nonStrikerName">Batsman 2</h3><div class="muted">NON-STRIKER · <span id="nonStats">0 (0)</span></div></div></div></div>
  <h3>Tap to add runs</h3><div class="scoregrid">
   <button class="scorebtn" onclick="score(0)">0<small>DOT</small></button>
   <button class="scorebtn" onclick="score(1)">1<small>RUN</small></button>
@@ -451,6 +451,7 @@ footer{text-align:center;color:#aaa;font-size:11px;padding:25px 0 5px}
   <button class="scorebtn" onclick="openBowlerModal()">BOWL<small>CHANGE</small></button>
   <button class="scorebtn" style="font-size:12px" onclick="manualSwapBat()">⇄ SWAP<small>STRIKER</small></button>
  </div>
+ <button class="secondary" style="width:100%;margin-bottom:8px" onclick="openDeclare()">Batsman Declare / Retire</button>
  <div class="actions"><button class="secondary" onclick="endInnings(false)">End Innings</button><button class="primary" onclick="endMatch(false)">End Match</button></div>
 </section>
 
@@ -1013,7 +1014,7 @@ function renderViewerMatch(val){
  html+=`<div class="card"><h3>Match Info & Toss</h3><div class="batrow"><span>Teams</span><b>${esc(teams.a?.name||'Team A')} vs ${esc(teams.b?.name||'Team B')}</b></div><div class="batrow"><span>Toss</span><b>${esc(tossLine)}</b></div>${fin?.winner?`<div class="batrow"><span>Result</span><b>${esc(fin.winner)}</b></div>`:''}${fin?.playerOfMatch?`<div class="batrow"><span>Player of the Match</span><b>${esc(fin.playerOfMatch.name)} (${fin.playerOfMatch.runs}R, ${fin.playerOfMatch.wickets}W)</b></div>`:''}</div>`;
 
  if(st&&status==='live'){
-  html+=`<div class="card"><h3>At The Crease</h3><div class="batrow"><span>🏏 ${esc(st.striker||'—')} (Striker)</span><b>${(st.batsmen?.[st.striker]?.r||0)} (${(st.batsmen?.[st.striker]?.b||0)})</b></div><div class="batrow"><span>${esc(st.nonStriker||'—')} (Non-Striker)</span><b>${(st.batsmen?.[st.nonStriker]?.r||0)} (${(st.batsmen?.[st.nonStriker]?.b||0)})</b></div><div class="batrow"><span>Current Partnership</span><b>${st.partnershipRuns||0} runs · ${st.partnershipBalls||0} balls</b></div></div>`;
+  html+=`<div class="card"><h3>At The Crease</h3><div class="batrow"><span>${esc(st.striker||'—')} (Striker)</span><b>${(st.batsmen?.[st.striker]?.r||0)} (${(st.batsmen?.[st.striker]?.b||0)})</b></div><div class="batrow"><span>${esc(st.nonStriker||'—')} (Non-Striker)</span><b>${(st.batsmen?.[st.nonStriker]?.r||0)} (${(st.batsmen?.[st.nonStriker]?.b||0)})</b></div><div class="batrow"><span>Current Partnership</span><b>${st.partnershipRuns||0} runs · ${st.partnershipBalls||0} balls</b></div></div>`;
   const list=[];
   (st.inningsData||[]).forEach((inn,i)=>list.push(renderInningsCardHTML(inn,teams,i)));
   list.push(renderInningsCardHTML({
@@ -1854,7 +1855,8 @@ function confirmWicket(){
 
 function afterBall(isLegal,shouldBump=false){
  let maxWickets=match.teams[match.batting].players.length-(match.rules?.lastMan?0:1);
- let inningsOver=(match.target!==null&&match.runs>=match.target)||match.balls>=match.oversLimit*6||match.wickets>=maxWickets;
+ let noBatter=!!match.rules?.lastMan&&match.striker==='—';
+ let inningsOver=noBatter||(match.target!==null&&match.runs>=match.target)||match.balls>=match.oversLimit*6||match.wickets>=maxWickets;
  if(isLegal&&match.balls>0&&match.balls%6===0){
   swapBat();
   if(!inningsOver){
@@ -1869,7 +1871,7 @@ function afterBall(isLegal,shouldBump=false){
  if(match.target!==null&&match.runs>=match.target){
   toast('Target achieved!');
   setTimeout(()=>endMatch(true),450);
- }else if(match.balls>=match.oversLimit*6||match.wickets>=maxWickets){
+ }else if(noBatter||match.balls>=match.oversLimit*6||match.wickets>=maxWickets){
   toast('Innings complete!');
   setTimeout(()=>{
    if(match.innings===1)endInnings(true);
@@ -1927,7 +1929,7 @@ function renderLive(shouldBump=false){
  $('runRateText').textContent=rateLine;
  let needText=match.target?`Target ${match.target} (Need ${Math.max(0,match.target-match.runs)} off ${Math.max(0,match.oversLimit*6-match.balls)}b)`:`Overs ${match.oversLimit}`;
  $('targetText').textContent=needText;
- $('strikerName').innerHTML=`<span class="bat-indicator">🏏</span>${esc(match.striker)}`;
+ $('strikerName').innerHTML=`<span class="bat-indicator"></span>${esc(match.striker)}`;
  $('nonStrikerName').textContent=match.nonStriker;
  $('strikerStats').textContent=fmtBat(match.striker);$('nonStats').textContent=fmtBat(match.nonStriker);
  $('bowlerName').textContent=match.bowler;
@@ -1997,16 +1999,17 @@ function applyEditedTarget(){
  if(!Number.isInteger(n)||n<1)return toast('Enter a valid target');
  if(!match)return;
  snapshot();match.target=n;closeModal();renderLive();queueLiveSync();toast('Target updated · calculations refreshed');
+ if(match.runs>=n)endMatch(true);
 }
 function openMoreDetails(){
  if(!match)return;
- const targetAction=match.innings===2?`<button class="outline wide" onclick="openEditTargetModal()">✎ Edit Target</button>`:'';
+ const targetAction=match.innings===2?`<button class="outline wide" onclick="openEditTargetModal()">Edit Target</button>`:'';
  const overs={};(match.ballLog||[]).forEach(b=>{(overs[b.over]||(overs[b.over]=[])).push(b)});
  const overHtml=Object.keys(overs).sort((a,b)=>Number(a)-Number(b)).map(o=>{let balls=overs[o],runs=balls.reduce((v,b)=>v+(b.runs||0),0),wk=balls.filter(b=>b.kind==='wkt').length;return `<div class="batrow"><span>Over ${o}</span><b>${runs} runs · ${wk} wickets · ${balls.map(b=>esc(b.label)).join(' ')}</b></div>`}).join('')||'<p class="muted">No overs completed yet.</p>';
  const fow=(match.fallOfWickets||[]).map(x=>`<div class="batrow"><span>${x.wicket}. ${esc(x.player)}</span><b>${x.score} runs · ${x.over} ov</b></div>`).join('')||'<p class="muted">No wickets fallen.</p>';
  const partners=(match.partnerships||[]).map((x,i)=>`<div class="batrow"><span>Wicket ${x.wicket}</span><b>${x.runs} runs · ${x.balls} balls</b></div>`).join('');
  const toss=match.toss||{};const tossName=toss.winner==='a'?match.teams.a.name:match.teams.b.name;
- openModal(`<h3>More Match Details</h3><div class="card"><h3>Toss</h3><p>${esc(tossName||'—')} won the toss and chose to ${esc(toss.decision||'—')} first.</p></div><div class="card"><h3>Over-by-Over Summary</h3>${overHtml}</div><div class="card"><h3>Fall of Wickets</h3>${fow}</div><div class="card"><h3>Partnerships</h3>${partners||'<p class="muted">Current partnership</p>'}<div class="batrow"><span>Current partnership</span><b>${match.partnershipRuns||0} runs · ${match.partnershipBalls||0} balls</b></div></div><div style="margin-top:12px">${targetAction}</div><div class="actions"><button class="secondary" onclick="closeModal();show('career')">Player Records</button><button class="primary" onclick="closeModal()">Close</button></div>`);
+ openModal(`<h3>More Match Details</h3>${targetAction}<div class="card"><h3>Toss</h3><p>${esc(tossName||'—')} won the toss and chose to ${esc(toss.decision||'—')} first.</p></div><div class="card"><h3>Over-by-Over Summary</h3>${overHtml}</div><div class="card"><h3>Fall of Wickets</h3>${fow}</div><div class="card"><h3>Partnerships</h3>${partners||'<p class="muted">Current partnership</p>'}<div class="batrow"><span>Current partnership</span><b>${match.partnershipRuns||0} runs · ${match.partnershipBalls||0} balls</b></div></div><div class="actions"><button class="secondary" onclick="closeModal();show('career')">Player Records</button><button class="primary" onclick="closeModal()">Close</button></div>`);
 }
 
 function showScorecard(){
@@ -2289,8 +2292,9 @@ function finalizeMatch(){
  let winner='Match tied';
  if(innings.length>=2){
   let first=innings[0],second=innings[1];
-  if(second.runs>first.runs)winner=match.teams[second.team].name+' won';
-  else if(second.runs<first.runs)winner=match.teams[first.team].name+' won';
+  const goal=match.target??first.runs+1;
+  if(second.runs>=goal)winner=match.teams[second.team].name+' won';
+  else if(second.runs<goal-1)winner=match.teams[first.team].name+' won';
  }else if(innings.length===1){
   winner=match.teams[innings[0].team].name+' played 1st innings';
  }
@@ -2481,7 +2485,7 @@ function restoreBackupFromBox(){
 }
 
 function renderHistory(){
- $('historyList').innerHTML=db.history.length?db.history.map((m,i)=>`<div class="card" style="animation-delay:${Math.min(i*45,280)}ms"><h3>${esc(m.teams.a.name)} vs ${esc(m.teams.b.name)}</h3><p class="muted">${esc(m.date)}</p>${(m.innings||[]).map(x=>`<div class="batrow"><span>${esc(m.teams[x.team].name)}</span><b>${x.runs}/${x.wickets} · ${Math.floor(x.balls/6)}.${x.balls%6} ov</b></div>`).join('')}<div class="muted" style="margin:10px 0">🏆 ${esc(m.playerOfMatch?.name||'Player not recorded')} · ${esc(m.winner||'')}</div><div class="row"><button class="primary" onclick="viewHistoryScorecard(${i})">View Full Scorecard</button><button class="danger" onclick="deleteHistory(${i})">Delete</button></div></div>`).join(''):'<p class="muted">No completed matches yet.</p>';
+ $('historyList').innerHTML=db.history.length?db.history.map((m,i)=>`<div class="card" style="animation-delay:${Math.min(i*45,280)}ms"><h3>${esc(m.teams.a.name)} vs ${esc(m.teams.b.name)}</h3><p class="muted">${esc(m.date)}</p>${(m.innings||[]).map(x=>`<div class="batrow"><span>${esc(m.teams[x.team].name)}</span><b>${x.runs}/${x.wickets} · ${Math.floor(x.balls/6)}.${x.balls%6} ov</b></div>`).join('')}<div class="muted" style="margin:10px 0">Player of the match: ${esc(m.playerOfMatch?.name||'Player not recorded')} · ${esc(m.winner||'')}</div><div class="row"><button class="primary" onclick="viewHistoryScorecard(${i})">View Full Scorecard</button><button class="danger" onclick="deleteHistory(${i})">Delete</button></div></div>`).join(''):'<p class="muted">No completed matches yet.</p>';
 }
 function viewHistoryScorecard(i){
  const m=db.history[i];if(!m)return;
@@ -2587,7 +2591,7 @@ function pointsTable(matches){
 function renderTournament(){
  const tour=appUi.tournament||{},list=Object.entries(tour.matches||{}),result=m=>m.result==='tie'?'Tie':m.result?(m.result==='a'?m.a:m.b)+' won':'Upcoming';
  $('tourButton').style.display=list.length?'':'none';
- $('tourButton').textContent='🏏 '+(tour.name||'Tournament');
+ $('tourButton').textContent=(tour.name||'Tournament');
  $('tourName').textContent=tour.name||'Tournament';
  $('tourTable').innerHTML='<table style="width:100%;border-collapse:collapse;text-align:center"><tr><th style="text-align:left">Team</th><th>P</th><th>W</th><th>L</th><th>T</th><th>Pts</th></tr>'+pointsTable(list.map(x=>x[1])).map(r=>`<tr><td style="text-align:left;padding:7px 0">${esc(r.name)}</td><td>${r.p}</td><td>${r.w}</td><td>${r.l}</td><td>${r.t}</td><td><b>${r.pts}</b></td></tr>`).join('')+'</table>';
  $('tourMatches').innerHTML=list.map(([,m])=>`<div class="card"><b>${esc(m.a)} vs ${esc(m.b)}</b><p class="muted">${esc(m.date||'')} · ${esc(result(m))}</p></div>`).join('');
@@ -2664,7 +2668,7 @@ async function loadUsers(){
  if(!isAdmin())return;
  try{
   const users=(await fbDb.ref('users').once('value')).val()||{},blocked=(await fbDb.ref('blocked').once('value')).val()||{};
-  $('userList').innerHTML=`<p><b>${Object.keys(users).length}</b> signed-in users</p>`+Object.entries(users).sort((a,b)=>b[1].lastSeen-a[1].lastSeen).map(([id,x])=>`<div class="batrow"><span style="overflow-wrap:anywhere">${esc(x.name)}<br><small class="muted">${esc(x.email)}</small></span>${x.email===ADMIN_EMAIL?'<b>👑</b>':`<button class="outline" data-uid="${esc(id)}">${blocked[id]?'Unblock':'Block'}</button>`}</div>`).join('');
+  $('userList').innerHTML=`<p><b>${Object.keys(users).length}</b> signed-in users</p>`+Object.entries(users).sort((a,b)=>b[1].lastSeen-a[1].lastSeen).map(([id,x])=>`<div class="batrow"><span style="overflow-wrap:anywhere">${esc(x.name)}<br><small class="muted">${esc(x.email)}</small></span>${x.email===ADMIN_EMAIL?'<b>Admin</b>':`<button class="outline" data-uid="${esc(id)}">${blocked[id]?'Unblock':'Block'}</button>`}</div>`).join('');
   $('userList').querySelectorAll('[data-uid]').forEach(b=>b.onclick=async()=>{
    try{await fbDb.ref('blocked/'+b.dataset.uid).set(blocked[b.dataset.uid]?null:true);loadUsers();}
    catch(e){console.warn(e);toast('Could not update user');}

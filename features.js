@@ -1,4 +1,8 @@
 // Extra tools. Loaded after the main app script and shares its globals.
+const ICONS={menu:'M4 6h16M4 12h16M4 18h16',team:'M9 11a3 3 0 100-6 3 3 0 000 6zM3 20a6 6 0 0112 0M17 11a3 3 0 100-6M17 14a6 6 0 014 6',coin:'M12 3a9 9 0 100 18 9 9 0 000-18zM9 9h6M12 9v7',rules:'M6 3h12v18H6zM9 8h6M9 12h6M9 16h3',voice:'M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 010 6',target:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 8a4 4 0 100 8 4 4 0 000-8z',user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0',cup:'M7 4h10v5a5 5 0 01-10 0zM7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4M12 14v4M8 20h8',medal:'M12 9a6 6 0 100 12 6 6 0 000-12zM8 3l2 6M16 3l-2 6',compare:'M7 7h13l-3-3M17 17H4l3 3',calendar:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',link:'M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1',bracket:'M4 5h5v6H4M4 13h5v6H4M9 8h5v8H9M14 12h6',money:'M3 7h18v10H3zM12 10a2 2 0 100 4 2 2 0 000-4z',hand:'M8 12V5a2 2 0 014 0v6M12 11V4a2 2 0 014 0v9M16 13V8a2 2 0 014 0v6a7 7 0 01-13 3l-3-5a2 2 0 013-2l1 2',bell:'M6 16V10a6 6 0 0112 0v6l2 2H4zM10 21h4',photo:'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.1',moon:'M20 14A8 8 0 0110 4a8 8 0 1010 10z',sun:'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.500 17.500L19 19M5 19l1.500-1.500M17.500 6.500L19 5'};
+const TINTS={team:'#2563eb',coin:'#b7791f',rules:'#6d28d9',voice:'#0f766e',target:'#be123c',user:'#2563eb',cup:'#b7791f',medal:'#c2410c',compare:'#0f766e',calendar:'#6d28d9',link:'#2563eb',bracket:'#be123c',money:'#15803d',hand:'#c2410c',bell:'#b7791f',photo:'#0f766e',moon:'#4338ca',sun:'#b7791f'};
+function ic(name,size=20){return `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[name]}"/></svg>`;}
+function setTile(b,icon,label){b.innerHTML=`<span style="color:${TINTS[icon]||'inherit'}">${ic(icon,22)}</span><span>${esc(label)}</span>`;}
 const RULES_DEFAULT={lastMan:false,oneTip:false,wideRun:true};
 let gully={...RULES_DEFAULT,...read('gcm_gully_rules',{})};
 let voiceOn=read('gcm_voice',false), darkOn=read('gcm_dark',false);
@@ -35,7 +39,7 @@ function item(pane,label,fn){
 }
 const moveTo=(pane,el)=>{if(el)panes[pane].appendChild(el);};
 const menuButton=document.querySelector(`#home button[onclick="show('settings')"]`);
-menuButton.textContent='☰ Menu & Settings';
+menuButton.innerHTML=ic('menu')+'Menu & Settings';
 const backupBtn=document.querySelector('button[onclick="openBackupModal()"]'),targetBtn=document.querySelector(`#home button[onclick="show('targetCalculator')"]`),supportBtn=document.querySelector(`#home button[onclick="show('appSupport')"]`);
 const oldRows=new Set([backupBtn,targetBtn,supportBtn].map(x=>x?.parentElement));
 menuButton.style.width='100%';menuButton.style.marginTop='8px';
@@ -76,7 +80,7 @@ function drawCard(title,name,lines,photo){
  x.font='30px Arial';x.fillStyle='#777';x.fillText(title,450,175);
  const finish=()=>{x.fillStyle='#111';x.font='bold 64px Arial';x.fillText(name,450,560,780);x.font='36px Arial';lines.forEach((l,i)=>x.fillText(l,450,650+i*62,780));return c.toDataURL('image/png');};
  return new Promise(done=>{
-  if(!photo){x.font='180px Arial';x.fillText('🏏',450,420);return done(finish());}
+  if(!photo){x.font='bold 180px Arial';x.fillText(name.slice(0,1).toUpperCase(),450,410);return done(finish());}
   const im=new Image();im.onload=()=>{x.save();x.beginPath();x.arc(450,345,140,0,7);x.clip();x.drawImage(im,310,205,280,280);x.restore();done(finish());};
   im.onerror=()=>done(finish());im.src=photo;
  });
@@ -106,7 +110,7 @@ function teamMaker(){
 }
 // ---------- 2 toss ----------
 function toss(){
- tool('Toss Coin',card('<div id="coin" style="font-size:54px;font-weight:800;text-align:center;padding:40px 0">🪙</div><button class="primary" id="flip" style="width:100%">Flip</button>'));
+ tool('Toss Coin',card('<div id="coin" style="font-size:54px;font-weight:800;text-align:center;padding:40px 0">${ic("coin",72)}</div><button class="primary" id="flip" style="width:100%">Flip</button>'));
  $('flip').onclick=()=>{
   const coin=$('coin');$('flip').disabled=true;
   coin.animate([{transform:'rotateX(0)'},{transform:'rotateX(1800deg)'}],{duration:1100,easing:'ease-out'});
@@ -157,7 +161,7 @@ function awards(){
  previewCard(drawCard('MAN OF THE MATCH',p.name,[`${p.runs} runs · ${p.wickets} wickets`,m.winner,`${m.teams.a.name} vs ${m.teams.b.name}`],photos[p.name]),`Man of the Match: ${p.name}`);
 }
 // ---------- 7 badges ----------
-const BADGES=[['🔥 Fifty',s=>s.fifties>0],['💥 Six King',s=>s.sixes>=10],['🏏 Century Club (100+ runs)',s=>s.runs>=100],['🎯 Wicket Taker (10+)',s=>s.wickets>=10],['⭐ Match Winner (3+ awards)',s=>s.potm>=3],['🛡️ Regular (10 matches)',s=>s.matches>=10]];
+const BADGES=[['Fifty',s=>s.fifties>0],['Six King',s=>s.sixes>=10],['Century Club (100+ runs)',s=>s.runs>=100],['Wicket Taker (10+)',s=>s.wickets>=10],['Match Winner (3+ awards)',s=>s.potm>=3],['Regular (10 matches)',s=>s.matches>=10]];
 function badges(){
  const rows=getCareerStats().map(s=>[s.name,BADGES.filter(b=>b[1](s)).map(b=>b[0])]).filter(r=>r[1].length);
  tool('Badges',rows.length?rows.map(([n,b])=>card(`<b>${esc(n)}</b><p class="muted">${b.join('<br>')}</p>`)).join(''):card('No badges yet. Play some matches.'));
@@ -240,7 +244,7 @@ function linkResult(){
 // ---------- 13 expenses ----------
 function kharcha(){
  const total=expenses.reduce((s,e)=>s+e.amount,0);
- tool('Kharcha',card(`<input id="exWhat" placeholder="Ball, tape, ground..." maxlength="40"><input id="exAmt" type="number" placeholder="Amount"><input id="exWho" placeholder="Who paid" maxlength="30"><button class="primary" id="exAdd" style="width:100%">Add</button>`)+card(`<h3>Total: Rs ${total}</h3><div class="field"><label>SPLIT BETWEEN HOW MANY</label><input id="exN" type="number" min="1"></div><p id="exEach" class="muted"></p>${expenses.map((e,i)=>`<div class="batrow"><span>${esc(e.what)} · ${esc(e.who)}</span><b>Rs ${e.amount} <button class="outline" data-del="${i}">✕</button></b></div>`).join('')}`));
+ tool('Kharcha',card(`<input id="exWhat" placeholder="Ball, tape, ground..." maxlength="40"><input id="exAmt" type="number" placeholder="Amount"><input id="exWho" placeholder="Who paid" maxlength="30"><button class="primary" id="exAdd" style="width:100%">Add</button>`)+card(`<h3>Total: Rs ${total}</h3><div class="field"><label>SPLIT BETWEEN HOW MANY</label><input id="exN" type="number" min="1"></div><p id="exEach" class="muted"></p>${expenses.map((e,i)=>`<div class="batrow"><span>${esc(e.what)} · ${esc(e.who)}</span><b>Rs ${e.amount} <button class="outline" data-del="${i}">Remove</button></b></div>`).join('')}`));
  $('exAdd').onclick=()=>{const what=$('exWhat').value.trim(),amount=Number($('exAmt').value),who=$('exWho').value.trim();if(!what||!(amount>0))return toast('Enter item and amount');expenses.push({what,amount,who});store('gcm_expenses',expenses);kharcha();};
  $('exN').oninput=()=>{const n=+$('exN').value;$('exEach').textContent=n>0?`Each pays Rs ${Math.ceil(total/n)}`:'';};
  $('toolBody').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{expenses.splice(+b.dataset.del,1);store('gcm_expenses',expenses);kharcha();});
@@ -267,7 +271,7 @@ function reminder(){
   if(!ln)return toast('Reminders work in the Android app only');
   try{
    if((await ln.requestPermissions()).display!=='granted')return toast('Allow notifications first');
-   await ln.schedule({notifications:[{id:Math.floor(Date.now()/1000)%2e9,title:'Match time! 🏏',body:'Your gully cricket match is about to start.',schedule:{at,allowWhileIdle:true}}]});
+   await ln.schedule({notifications:[{id:Math.floor(Date.now()/1000)%2e9,title:'Match time!',body:'Your gully cricket match is about to start.',schedule:{at,allowWhileIdle:true}}]});
    toast('Reminder set');
   }catch(e){console.warn(e);toast('Could not set reminder');}
  };
@@ -281,23 +285,26 @@ function gallery(){
 }
 
 // ---------- menu ----------
-[['👥 Team Maker',teamMaker],['🪙 Toss Coin',toss],['📜 Gully Rules',gullyRules]].forEach(x=>item(0,...x));
-const voiceBtn=item(0,'',()=>{voiceOn=!voiceOn;store('gcm_voice',voiceOn);labels();if(voiceOn)say('Voice score on');});
+function item(pane,icon,label,fn){
+ const b=document.createElement('button');b.className='secondary tile';setTile(b,icon,label);b.onclick=fn;panes[pane].appendChild(b);return b;
+}
+[['team','Team Maker',teamMaker],['coin','Toss Coin',toss],['rules','Gully Rules',gullyRules]].forEach(x=>item(0,...x));
+const voiceBtn=item(0,'voice','',()=>{voiceOn=!voiceOn;store('gcm_voice',voiceOn);labels();if(voiceOn)say('Voice score on');});
 moveTo(0,targetBtn);
 moveTo(1,$('leaderButton'));
-[['🪪 Profile Card',()=>profile()],['🏆 Awards Poster',awards],['🎖️ Badges',badges],['⚔️ Compare',()=>compare()],['📅 Weekly / Monthly',()=>best()]].forEach(x=>item(1,...x));
+[['user','Profile Card',()=>profile()],['cup','Awards Poster',awards],['medal','Badges',badges],['compare','Compare',()=>compare()],['calendar','Weekly / Monthly',()=>best()]].forEach(x=>item(1,...x));
 moveTo(2,$('tourButton'));
-[['➕ Match to Tournament',linkResult],['🥇 Make Knockout',knockout]].forEach(x=>item(2,...x).dataset.admin='1');
-[['💰 Kharcha',kharcha],['🙋 Who is coming?',coming],['⏰ Reminder',reminder],['🖼️ Gallery',gallery]].forEach(x=>item(2,...x));
-moveTo(2,$('customButtons'));moveTo(2,$('pollCard'));
-const darkBtn=item(3,'',()=>{darkOn=!darkOn;store('gcm_dark',darkOn);labels();});
+[['link','Match to Tournament',linkResult],['bracket','Make Knockout',knockout]].forEach(x=>item(2,...x).dataset.admin='1');
+[['money','Kharcha',kharcha],['hand','Who is coming?',coming],['bell','Reminder',reminder],['photo','Gallery',gallery]].forEach(x=>item(2,...x));
+moveTo(2,$('customButtons'));
+const darkBtn=item(3,'moon','',()=>{darkOn=!darkOn;store('gcm_dark',darkOn);labels();});
 moveTo(3,backupBtn);moveTo(3,supportBtn);moveTo(3,$('adminButton'));
 oldRows.forEach(r=>{if(r&&!r.children.length)r.remove();});
 moveTo(3,[...document.querySelectorAll('#home .card')].find(c=>c.querySelector('h3')?.textContent==='Quick guide'));
 $('customButtons').style.display='contents';
 function labels(){
- voiceBtn.textContent='🔊 Voice Score: '+(voiceOn?'On':'Off');
- darkBtn.textContent=darkOn?'☀️ White Mode':'🌙 Dark Mode';
+ setTile(voiceBtn,'voice','Voice Score: '+(voiceOn?'On':'Off'));
+ setTile(darkBtn,darkOn?'sun':'moon',darkOn?'White Mode':'Dark Mode');
  document.documentElement.classList.toggle('dark',darkOn);
 }
 function adminOnly(){panes[2].querySelectorAll('[data-admin]').forEach(b=>b.style.display=isAdmin()?'':'none');}
@@ -319,7 +326,7 @@ $('ntSave').onclick=()=>{const url=$('ntUrl').value.trim();if(!validServer(url))
 $('ntTop').onclick=()=>{
  const top=Object.values(appUi.leaderboard?.rows||{})[0]||getCareerStats().filter(s=>s.matches).sort((a,b)=>b.runs-a.runs)[0];
  if(!top)return toast('No stats yet');
- $('ntTitle').value='🏆 Top Scorer';
+ $('ntTitle').value='Top Scorer';
  $('ntBody').value=`${top.name} is on top with ${top.runs} runs. Come and see!`;
 };
 $('ntSend').onclick=async()=>{
@@ -337,3 +344,168 @@ $('ntSend').onclick=async()=>{
  }catch(e){console.warn('Notify:',e);toast(e.message||'Could not send');}
  finally{$('ntSend').disabled=false;}
 };
+
+// ---------- declare / retire a batter ----------
+function openDeclare(){
+ if(!match)return;
+ const team=match.teams[match.batting].players,lastMan=!!match.rules?.lastMan;
+ const next=team.filter(p=>p!==match.striker&&p!==match.nonStriker&&!match.outPlayers.includes(p));
+ const who=['striker','nonStriker'].filter(k=>match[k]!=='—');
+ if(!next.length&&!(lastMan&&who.length>1))return toast('No batsman left. Use End Innings.');
+ openModal(`<h3>Batsman Declare</h3><p>This is not counted as a wicket.</p><div class="field"><label>WHO IS LEAVING?</label><select id="decWho">${who.map(k=>`<option value="${k}">${esc(match[k])}</option>`).join('')}</select></div><div class="field"><label>CAN HE BAT AGAIN?</label><select id="decBack"><option value="yes">Yes, retired (can come back)</option><option value="no">No, declared</option></select></div>${next.length?`<div class="field"><label>NEW BATSMAN</label><select id="decNext">${next.map(p=>`<option>${esc(p)}</option>`).join('')}</select></div>`:''}<div class="actions"><button class="secondary" onclick="closeModal()">Cancel</button><button class="primary" id="decOk">Confirm</button></div>`);
+ $('decOk').onclick=()=>{
+  const key=$('decWho').value,leaving=match[key],incoming=$('decNext')?.value;
+  snapshot();
+  if($('decBack').value==='no')match.outPlayers.push(leaving);
+  if(incoming){ensureBat(incoming);match[key]=incoming;}
+  else{match[key]='—';if(key==='striker'){match.striker=match.nonStriker;match.nonStriker='—';}}
+  match.partnerships=(match.partnerships||[]).concat([{runs:match.partnershipRuns||0,balls:match.partnershipBalls||0,wicket:match.wickets+1}]);
+  match.partnershipRuns=0;match.partnershipBalls=0;
+  closeModal();renderLive();toast(leaving+' declared');
+ };
+}
+
+// ---------- automatic notifications (only from the admin phone) ----------
+async function notifyAll(title,body){
+ if(!isAdmin()||!validServer(appUi.pushUrl))return;
+ try{
+  const idToken=await fbAuth.currentUser.getIdToken();
+  const out=await(await fetch(appUi.pushUrl,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({idToken,title,body})})).json();
+  if(out.error)throw new Error(out.error);
+ }catch(e){console.warn('Notify:',e);toast('Notification was not sent');}
+}
+const baseWrite=adminWrite;
+window.adminWrite=async function(path,value,message){
+ const ok=await baseWrite(path,value,message);
+ if(!ok||!value)return ok;
+ if(path==='poll')notifyAll(value.question,value.options.join(' vs ')+'. Open the app and vote!');
+ else if(path==='rsvp')notifyAll('Who is coming?',value.title);
+ else if(path==='notice'&&value!==appUi.lastNotified){appUi.lastNotified=value;notifyAll('Notice',value);}
+ else if(path.startsWith('tournament/matches/m'))notifyAll('New match scheduled',`${value.a} vs ${value.b} ${value.date||''}`.trim());
+ return ok;
+};
+const baseAnnounce=saveAnnouncement;
+window.saveAnnouncement=async function(){
+ await baseAnnounce();
+ const title=$('adminTitle').value.trim(),body=$('adminMessage').value.trim();
+ if($('adminEnabled').checked&&(title||body))notifyAll(title||'Announcement',body||title);
+};
+// notices are saved together with other settings: only notify when the text changed
+window.saveNotices=(function(base){return function(){appUi.lastNotified=appUi.notice||'';base();};})(saveNotices);
+const resultFinalize=finalizeMatch;
+window.finalizeMatch=function(){
+ const before=db.history.length;
+ resultFinalize();
+ const m=db.history[0],p=m?.playerOfMatch;
+ if(db.history.length>before&&m.innings.length>1)notifyAll(m.winner,p?`Player of the match: ${p.name} - ${p.runs} runs off ${p.balls} balls${p.wickets?`, ${p.wickets} wickets`:''}`:`${m.teams.a.name} vs ${m.teams.b.name}`);
+};
+
+// ---------- career: reset / delete from the profile ----------
+const baseProfile=openPlayerProfile;
+window.openPlayerProfile=function(name){
+ baseProfile(name);
+ const actions=$('modalContent').querySelector('.actions');
+ if(!actions)return;
+ actions.insertAdjacentHTML('beforebegin','<div class="actions"><button class="secondary" id="pReset">Reset Stats</button><button class="danger" id="pDelete">Delete Player</button></div>');
+ const index=()=>{let i=currentCareerList.findIndex(x=>x.name===name);if(i<0){currentCareerList=getCareerStats();i=currentCareerList.findIndex(x=>x.name===name);}return i;};
+ $('pReset').onclick=()=>resetCareerByIndex(index());
+ $('pDelete').onclick=()=>deleteCareerByIndex(index());
+};
+
+// ---------- premium match card ----------
+window.renderScorecardPosterCanvas=function(final){
+ const W=1080,P=56,innings=final.innings||[],p=final.playerOfMatch;
+ const top=inn=>({bat:Object.entries(inn.batsmen||{}).sort((a,b)=>b[1].r-a[1].r),bowl:Object.entries(inn.bowlers||{}).sort((a,b)=>b[1].w-a[1].w||a[1].r-b[1].r)});
+ const heights=innings.map(inn=>{const t=top(inn);return 250+t.bat.length*46+t.bowl.length*46;});
+ const c=document.createElement('canvas');c.width=W;c.height=500+(p?290:0)+heights.reduce((a,b)=>a+b+30,0)+90;
+ const x=c.getContext('2d');
+ const text=(s,px,py,font,color,align='left',max)=>{x.font=font+' Arial, sans-serif';x.fillStyle=color;x.textAlign=align;x.fillText(String(s),px,py,max);};
+ const box=(py,h,fill,stroke)=>{x.beginPath();x.roundRect(P,py,W-P*2,h,34);x.fillStyle=fill;x.fill();if(stroke){x.strokeStyle=stroke;x.lineWidth=2;x.stroke();}};
+ const bg=x.createLinearGradient(0,0,W,c.height);bg.addColorStop(0,'#0b1230');bg.addColorStop(.55,'#141a3d');bg.addColorStop(1,'#07231f');
+ x.fillStyle=bg;x.fillRect(0,0,W,c.height);
+ const gold=x.createLinearGradient(P,0,W-P,0);gold.addColorStop(0,'#b8862b');gold.addColorStop(.5,'#ffe29a');gold.addColorStop(1,'#b8862b');
+ x.fillStyle=gold;x.fillRect(0,0,W,10);x.strokeStyle=gold;x.lineWidth=3;x.strokeRect(24,30,W-48,c.height-54);
+ text("GULLY CRICKET MASHINA'S",W/2,105,'bold 42px','#fff','center');
+ text('MATCH CARD  |  HASNAIN PRESENTS',W/2,148,'bold 22px','#e9c46a','center');
+ text(`${final.teams.a.name}  vs  ${final.teams.b.name}`,W/2,230,'bold 46px','#fff','center',W-P*2);
+ box(268,120,gold);text(final.winner||'Match finished',W/2,345,'bold 52px','#1a1405','center',W-P*2-40);
+ text(final.date||'',W/2,432,'24px','#9aa4c7','center');
+ let y=470;
+ if(p){
+  box(y,260,'rgba(255,255,255,0.07)','#e9c46a');
+  x.beginPath();x.arc(P+130,y+130,84,0,7);x.fillStyle=gold;x.fill();
+  text(String(p.name).slice(0,1).toUpperCase(),P+130,y+160,'bold 84px','#141a3d','center');
+  text('PLAYER OF THE MATCH',P+250,y+66,'bold 22px','#e9c46a');
+  text(p.name,P+250,y+128,'bold 54px','#fff','left',W-P*2-290);
+  text(`${p.runs} runs off ${p.balls} balls`,P+250,y+182,'bold 34px','#6ee7b7');
+  text(`${p.wickets} wickets`,P+250,y+228,'bold 30px','#93c5fd');
+  y+=290;
+ }
+ innings.forEach((inn,i)=>{
+  const t=top(inn),h=heights[i],accent=i?'#f9a8d4':'#6ee7b7';
+  box(y,h,'rgba(255,255,255,0.06)','rgba(255,255,255,0.14)');
+  text(final.teams[inn.team]?.name||'Team',P+36,y+66,'bold 36px',accent,'left',520);
+  text(`${inn.runs}/${inn.wickets}`,W-P-36,y+74,'bold 60px','#fff','right');
+  text(`${Math.floor(inn.balls/6)}.${inn.balls%6} overs  |  Extras ${inn.extras||0}`,P+36,y+112,'24px','#9aa4c7');
+  let row=y+172;
+  text('BATTING',P+36,row,'bold 22px','#e9c46a');text('R (B)    4s    6s',W-P-36,row,'bold 22px','#e9c46a','right');
+  t.bat.forEach(([n,b])=>{row+=46;text(n+(b.out?'':' *'),P+36,row,'28px','#e8ecfb','left',520);text(`${b.r} (${b.b})     ${b.fours||0}     ${b.sixes||0}`,W-P-36,row,'bold 28px','#fff','right');});
+  row+=56;text('BOWLING',P+36,row,'bold 22px','#e9c46a');text('W - R (Overs)',W-P-36,row,'bold 22px','#e9c46a','right');
+  t.bowl.forEach(([n,b])=>{row+=46;text(n,P+36,row,'28px','#e8ecfb','left',520);text(`${b.w} - ${b.r} (${Math.floor(b.b/6)}.${b.b%6})`,W-P-36,row,'bold 28px','#fff','right');});
+  y+=h+30;
+ });
+ text('Your match. Your rules.',W/2,c.height-52,'italic 26px','#9aa4c7','center');
+ return c.toDataURL('image/png');
+};
+window.generateScorecardPosterDataUrl=function(final,onReady){
+ const url=renderScorecardPosterCanvas(final);
+ onReady?.(url);
+ return url;
+};
+// keep the card colours true in dark mode
+document.head.insertAdjacentHTML('beforeend','<style>html.dark .poster-preview{filter:invert(1) hue-rotate(180deg)}</style>');
+
+// ---------- motion ----------
+document.head.insertAdjacentHTML('beforeend',`<style>
+.tile{display:flex;align-items:center;justify-content:center;gap:8px}
+.ic{vertical-align:-4px;margin-right:6px}.tile .ic{margin:0;display:block}
+.bat-indicator{display:inline-block;width:9px;height:9px;border-radius:50%;background:#16a34a;margin-right:8px;vertical-align:middle}
+button{transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease,background-color .22s ease,color .22s ease,border-color .22s ease,opacity .2s ease!important;touch-action:manipulation}
+button:active{transform:scale(.965)!important;transition-duration:.06s!important}
+.ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.16;pointer-events:none;transform:scale(0);animation:ripple .5s ease-out forwards}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+.screen.active{animation:premIn .34s cubic-bezier(.2,.8,.2,1) both!important}
+body.back .screen.active{animation-name:premBack!important}
+@keyframes premIn{from{opacity:0;transform:translateX(22px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes premBack{from{opacity:0;transform:translateX(-22px) scale(.99)}to{opacity:1;transform:none}}
+.pane.on>*,#toolBody>*{animation:rise .34s cubic-bezier(.2,.8,.2,1) both}
+.pane.on>*:nth-child(2),#toolBody>*:nth-child(2){animation-delay:.04s}.pane.on>*:nth-child(3),#toolBody>*:nth-child(3){animation-delay:.08s}
+.pane.on>*:nth-child(n+4),#toolBody>*:nth-child(n+4){animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+input,select,textarea{transition:border-color .22s ease,box-shadow .22s ease}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(100,110,130,.18)}
+input[type=checkbox]:checked{animation:tick .28s ease}
+@keyframes tick{50%{transform:scale(1.22)}}
+.player{transition:background-color .22s ease,transform .18s ease}.player:active{transform:scale(.985)}
+.player:has(input:checked){background:rgba(22,163,74,.09)}
+.modal-box{transition:opacity .22s ease,transform .26s cubic-bezier(.2,.8,.2,1)!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}}
+</style>`);
+const baseShow=show;
+window.show=function(id,fromPop=false){document.body.classList.toggle('back',fromPop||id==='home');baseShow(id,fromPop);};
+document.addEventListener('pointerdown',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,i=document.createElement('i');
+ i.className='ripple';i.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
+ b.appendChild(i);setTimeout(()=>i.remove(),520);
+},{passive:true});
+
+// ---------- home: live content first ----------
+function tidyHome(){
+ const busy=!!(appUi.poll||appUi.notice||announcement?.enabled);
+ document.querySelector('#home .hero').style.display=busy?'none':'';
+}
+const basePoll=renderPoll;window.renderPoll=function(){basePoll();tidyHome();};
+const baseNews=renderAnnouncement;window.renderAnnouncement=function(){baseNews();tidyHome();};
+$('home').insertBefore($('pollCard'),$('home').firstElementChild);
+tidyHome();
