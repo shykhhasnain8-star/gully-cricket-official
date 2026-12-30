@@ -262,6 +262,8 @@ footer{text-align:center;color:#aaa;font-size:11px;padding:25px 0 5px}
 <section id="home" class="screen active">
  <div class="hero"><span class="badge">WELCOME</span><h1>Ready for a match?</h1><p>Set your teams, win the toss and start scoring your gully cricket match offline or live.</p></div>
  <div class="card" id="announcementCard" style="display:none"><h3 id="announcementTitle"></h3><p class="muted" id="announcementMessage" style="white-space:pre-wrap"></p><a id="announcementLink" target="_blank" rel="noopener">Open link</a></div>
+ <div id="customButtons"></div>
+ <button class="secondary" id="leaderButton" style="display:none;width:100%;margin-bottom:10px" onclick="show('leaderboard')">🏆 Top Scorers</button>
  <button class="primary" id="adminButton" style="display:none;width:100%;margin-bottom:10px" onclick="openAdmin()">Admin Panel</button>
  <div class="card account-card"><div><b id="accountStatus">Player account · Guest</b><p class="muted" id="accountHint">Sign in to back up your players and career</p></div><button class="primary" id="accountButton" onclick="googleAccountAction()">Google Sign-In</button></div>
  <div class="grid">
@@ -322,6 +324,31 @@ footer{text-align:center;color:#aaa;font-size:11px;padding:25px 0 5px}
   <label><input type="checkbox" id="adminEnabled" checked> Show announcement</label>
   <button class="primary" style="width:100%;margin-top:10px" onclick="saveAnnouncement()">Publish</button>
  </div>
+ <div class="card"><h3>Home screen</h3>
+  <div class="field"><label>HEADING</label><input id="adminHeading" maxlength="60" placeholder="Ready for a match?"></div>
+  <div class="field"><label>TEXT UNDER HEADING</label><input id="adminSub" maxlength="200" placeholder="Leave empty for default"></div>
+  <p class="muted">Show these features:</p><div id="adminFeatures"></div>
+  <button class="primary" style="width:100%;margin-top:10px" onclick="saveHome()">Save home screen</button>
+ </div>
+ <div class="card"><h3>New button / page</h3>
+  <div class="field"><label>BUTTON NAME</label><input id="pageTitle" maxlength="40"></div>
+  <div class="field"><label>PAGE TEXT</label><textarea id="pageBody" rows="4" maxlength="3000" style="width:100%"></textarea></div>
+  <div class="field"><label>OR OPEN A LINK (https://)</label><input id="pageLink" maxlength="300"></div>
+  <button class="primary" style="width:100%" onclick="addPage()">Add button</button>
+  <div id="adminPages"></div>
+ </div>
+ <div class="card"><h3>Top Scorers</h3><p class="muted">Publishes the top 20 from the career stats saved on this phone.</p>
+  <button class="primary" style="width:100%" onclick="publishLeaderboard()">Publish leaderboard</button>
+  <button class="outline" style="width:100%;margin-top:8px" onclick="adminWrite('leaderboard',null,'Leaderboard removed')">Remove leaderboard</button>
+ </div>
+</section>
+
+<section id="leaderboard" class="screen">
+ <button class="outline" onclick="show('home')">← Back</button><h1>Top Scorers</h1><p id="leaderDate"></p><div id="leaderList"></div>
+</section>
+
+<section id="page" class="screen">
+ <button class="outline" onclick="show('home')">← Back</button><h1 id="customPageTitle"></h1><div class="card"><p id="customPageBody" style="white-space:pre-wrap"></p></div>
 </section>
 
 <section id="players" class="screen">
@@ -1057,6 +1084,7 @@ function openAdmin(){
  $('adminMessage').value=a.message||'';
  $('adminLink').value=a.link||'';
  $('adminEnabled').checked=a.enabled!==false;
+ fillAdminHome();
  show('admin');
 }
 async function saveAnnouncement(){
@@ -1066,6 +1094,72 @@ async function saveAnnouncement(){
   await fbDb.ref('appConfig/announcement').set({title:$('adminTitle').value.trim(),message:$('adminMessage').value.trim(),link:$('adminLink').value.trim(),enabled:$('adminEnabled').checked,updatedAt:Date.now()});
   toast('Published to all phones');
  }catch(e){console.warn(e);toast('Could not publish. Check database rules.');}
+}
+
+// --- ADMIN-CONTROLLED HOME, PAGES, LEADERBOARD ---
+let appUi=read('gcm_app_ui',null)||{};
+const FEATURES=[['live','Watch Live Match',"openJoinLiveModal()"],['presets','Saved Teams',"show('presets')"],['history','Match History',"show('history')"],['target','Target Calculator',"show('targetCalculator')"],['support','App Support',"show('appSupport')"]];
+let defaultHero=null;
+function renderAppUi(){
+ const h=document.querySelector('#home .hero h1'),t=document.querySelector('#home .hero p');
+ if(!defaultHero)defaultHero=[h.textContent,t.textContent];
+ h.textContent=appUi.home?.heading||defaultHero[0];
+ t.textContent=appUi.home?.text||defaultHero[1];
+ FEATURES.forEach(([key,,action])=>{
+  const button=document.querySelector(`#home button[onclick="${action}"]`);
+  if(button)button.style.display=appUi.home?.hide?.[key]?'none':'';
+ });
+ const pages=Object.entries(appUi.pages||{});
+ $('customButtons').innerHTML=pages.map(([id,x])=>`<button class="secondary" style="width:100%;margin-bottom:10px" data-page="${esc(id)}">${esc(x.title)}</button>`).join('');
+ $('customButtons').querySelectorAll('button').forEach(b=>b.onclick=()=>openCustomPage(b.dataset.page));
+ $('adminPages').innerHTML=pages.map(([id,x])=>`<div class="batrow"><span>${esc(x.title)}</span><button class="outline" data-page="${esc(id)}">Delete</button></div>`).join('');
+ $('adminPages').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(confirm('Delete this button from all phones?'))adminWrite('pages/'+b.dataset.page,null,'Deleted');});
+ const board=appUi.leaderboard,rows=Object.values(board?.rows||{});
+ $('leaderButton').style.display=rows.length?'':'none';
+ $('leaderDate').textContent=board?.updatedAt?'Updated '+new Date(board.updatedAt).toLocaleDateString():'';
+ $('leaderList').innerHTML=rows.map((r,i)=>`<div class="card"><div class="batrow"><b>${i+1}. ${esc(r.name)}</b><b>${Number(r.runs)||0} runs</b></div><p class="muted">${Number(r.matches)||0} matches · best ${Number(r.best)||0} · ${Number(r.wickets)||0} wickets</p></div>`).join('');
+}
+function openCustomPage(id){
+ const x=appUi.pages?.[id];if(!x)return;
+ if(/^https:\/\//i.test(x.link||''))return window.open(x.link,'_blank');
+ $('customPageTitle').textContent=x.title;
+ $('customPageBody').textContent=x.body||'';
+ show('page');
+}
+function watchAppUi(){
+ if(!initFirebaseSafe())return;
+ fbDb.ref('appConfig/ui').on('value',snap=>{
+  appUi=snap.val()||{};
+  localStorage.setItem('gcm_app_ui',JSON.stringify(appUi));
+  renderAppUi();
+ },err=>console.warn('App settings:',err));
+}
+async function adminWrite(path,value,message){
+ if(!isAdmin())return toast('Admin account only');
+ if(!navigator.onLine)return toast('Internet is required');
+ try{await fbDb.ref('appConfig/ui/'+path).set(value);toast(message);return true;}
+ catch(e){console.warn(e);toast('Could not save. Check database rules.');}
+}
+function fillAdminHome(){
+ $('adminHeading').value=appUi.home?.heading||'';
+ $('adminSub').value=appUi.home?.text||'';
+ $('adminFeatures').innerHTML=FEATURES.map(([key,label])=>`<label style="display:block;padding:5px 0"><input type="checkbox" data-feature="${key}" ${appUi.home?.hide?.[key]?'':'checked'}> ${label}</label>`).join('');
+}
+function saveHome(){
+ const hide={};
+ $('adminFeatures').querySelectorAll('input').forEach(i=>{if(!i.checked)hide[i.dataset.feature]=true;});
+ adminWrite('home',{heading:$('adminHeading').value.trim(),text:$('adminSub').value.trim(),hide},'Home screen updated on all phones');
+}
+async function addPage(){
+ const title=$('pageTitle').value.trim(),body=$('pageBody').value.trim(),link=$('pageLink').value.trim();
+ if(!title||(!body&&!link))return toast('Enter a name and text or a link');
+ if(link&&!/^https:\/\//i.test(link))return toast('Link must start with https://');
+ if(await adminWrite('pages/p'+Date.now(),{title,body,link},'Button added on all phones'))$('pageTitle').value=$('pageBody').value=$('pageLink').value='';
+}
+function publishLeaderboard(){
+ const rows=getCareerStats().filter(x=>x.matches>0).sort((a,b)=>b.runs-a.runs||b.highScore-a.highScore).slice(0,20).map(x=>({name:x.name,runs:x.runs,matches:x.matches,best:x.highScore,wickets:x.wickets}));
+ if(!rows.length)return toast('No finished matches on this phone yet');
+ adminWrite('leaderboard',{updatedAt:Date.now(),rows},'Leaderboard published');
 }
 
 async function setupPushNotifications(){
@@ -2389,7 +2483,7 @@ function checkInitialLiveParam(){
 
 initFirebaseSafe();
 if(fbAuth){fbAuth.getRedirectResult().catch(console.warn);}
-renderAnnouncement();watchAnnouncement();setupPushNotifications();
+renderAnnouncement();watchAnnouncement();renderAppUi();watchAppUi();setupPushNotifications();
 updateLiveControlsUI();updateAccountUI();
 setTimeout(dismissLoader,1200);
 history.replaceState({gcmScreen:'home'},'','#home');
