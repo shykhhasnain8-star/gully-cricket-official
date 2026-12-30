@@ -1,5 +1,5 @@
 // Extra tools. Loaded after the main app script and shares its globals.
-const ICONS={menu:'M4 6h16M4 12h16M4 18h16',team:'M9 11a3 3 0 100-6 3 3 0 000 6zM3 20a6 6 0 0112 0M17 11a3 3 0 100-6M17 14a6 6 0 014 6',coin:'M12 3a9 9 0 100 18 9 9 0 000-18zM9 9h6M12 9v7',rules:'M6 3h12v18H6zM9 8h6M9 12h6M9 16h3',voice:'M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 010 6',target:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 8a4 4 0 100 8 4 4 0 000-8z',user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0',cup:'M7 4h10v5a5 5 0 01-10 0zM7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4M12 14v4M8 20h8',medal:'M12 9a6 6 0 100 12 6 6 0 000-12zM8 3l2 6M16 3l-2 6',compare:'M7 7h13l-3-3M17 17H4l3 3',calendar:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',link:'M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1',bracket:'M4 5h5v6H4M4 13h5v6H4M9 8h5v8H9M14 12h6',money:'M3 7h18v10H3zM12 10a2 2 0 100 4 2 2 0 000-4z',hand:'M8 12V5a2 2 0 014 0v6M12 11V4a2 2 0 014 0v9M16 13V8a2 2 0 014 0v6a7 7 0 01-13 3l-3-5a2 2 0 013-2l1 2',bell:'M6 16V10a6 6 0 0112 0v6l2 2H4zM10 21h4',photo:'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.1',moon:'M20 14A8 8 0 0110 4a8 8 0 1010 10z',sun:'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.500 17.500L19 19M5 19l1.500-1.500M17.500 6.500L19 5'};
+const ICONS={plus:'M12 5v14M5 12h14',live:'M12 10a2 2 0 100 4 2 2 0 000-4zM7 7a7 7 0 000 10M17 7a7 7 0 010 10',menu:'M4 6h16M4 12h16M4 18h16',team:'M9 11a3 3 0 100-6 3 3 0 000 6zM3 20a6 6 0 0112 0M17 11a3 3 0 100-6M17 14a6 6 0 014 6',coin:'M12 3a9 9 0 100 18 9 9 0 000-18zM9 9h6M12 9v7',rules:'M6 3h12v18H6zM9 8h6M9 12h6M9 16h3',voice:'M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 010 6',target:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 8a4 4 0 100 8 4 4 0 000-8z',user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0',cup:'M7 4h10v5a5 5 0 01-10 0zM7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4M12 14v4M8 20h8',medal:'M12 9a6 6 0 100 12 6 6 0 000-12zM8 3l2 6M16 3l-2 6',compare:'M7 7h13l-3-3M17 17H4l3 3',calendar:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',link:'M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1',bracket:'M4 5h5v6H4M4 13h5v6H4M9 8h5v8H9M14 12h6',money:'M3 7h18v10H3zM12 10a2 2 0 100 4 2 2 0 000-4z',hand:'M8 12V5a2 2 0 014 0v6M12 11V4a2 2 0 014 0v9M16 13V8a2 2 0 014 0v6a7 7 0 01-13 3l-3-5a2 2 0 013-2l1 2',bell:'M6 16V10a6 6 0 0112 0v6l2 2H4zM10 21h4',photo:'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.1',moon:'M20 14A8 8 0 0110 4a8 8 0 1010 10z',sun:'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.500 17.500L19 19M5 19l1.500-1.500M17.500 6.500L19 5'};
 const TINTS={team:'#2563eb',coin:'#b7791f',rules:'#6d28d9',voice:'#0f766e',target:'#be123c',user:'#2563eb',cup:'#b7791f',medal:'#c2410c',compare:'#0f766e',calendar:'#6d28d9',link:'#2563eb',bracket:'#be123c',money:'#15803d',hand:'#c2410c',bell:'#b7791f',photo:'#0f766e',moon:'#4338ca',sun:'#b7791f'};
 function ic(name,size=20){return `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[name]}"/></svg>`;}
 function setTile(b,icon,label){b.innerHTML=`<span style="color:${TINTS[icon]||'inherit'}">${ic(icon,22)}</span><span>${esc(label)}</span>`;}
@@ -110,11 +110,21 @@ function teamMaker(){
 }
 // ---------- 2 toss ----------
 function toss(){
- tool('Toss Coin',card('<div id="coin" style="font-size:54px;font-weight:800;text-align:center;padding:40px 0">${ic("coin",72)}</div><button class="primary" id="flip" style="width:100%">Flip</button>'));
+ tool('Toss Coin',card('<div class="toss-stage"><div id="coin3d"><div class="face">HEADS</div><div class="face tail">TAILS</div></div><div id="coinShadow"></div></div><div id="tossResult">Tap Flip</div><button class="primary" id="flip" style="width:100%">Flip</button>'));
+ let angle=0;
  $('flip').onclick=()=>{
-  const coin=$('coin');$('flip').disabled=true;
-  coin.animate([{transform:'rotateX(0)'},{transform:'rotateX(1800deg)'}],{duration:1100,easing:'ease-out'});
-  setTimeout(()=>{coin.textContent=Math.random()<.5?'HEADS':'TAILS';$('flip').disabled=false;},1100);
+  const coin=$('coin3d'),shadow=$('coinShadow'),result=$('tossResult'),button=$('flip');
+  const heads=crypto.getRandomValues(new Uint8Array(1))[0]<128;
+  button.disabled=true;result.className='';result.textContent='In the air...';
+  const end=Math.ceil(angle/360)*360+360*12+(heads?0:180),ms=4500;
+  const spin=coin.animate([
+   {transform:`translateY(0) rotateX(${angle}deg) scale(1)`,easing:'cubic-bezier(.2,.6,.4,1)'},
+   {transform:`translateY(-120px) rotateX(${angle+(end-angle)*.5}deg) scale(1.3)`,offset:.38,easing:'cubic-bezier(.6,0,.8,.4)'},
+   {transform:`translateY(0) rotateX(${end-200}deg) scale(1)`,offset:.74,easing:'ease-out'},
+   {transform:`translateY(-24px) rotateX(${end-70}deg) scale(1.05)`,offset:.84,easing:'ease-in'},
+   {transform:`translateY(0) rotateX(${end}deg) scale(1)`}],{duration:ms,fill:'forwards'});
+  shadow.animate([{transform:'scale(1)',opacity:.3},{transform:'scale(.45)',opacity:.1,offset:.38},{transform:'scale(1)',opacity:.3,offset:.74},{transform:'scale(.85)',opacity:.22,offset:.84},{transform:'scale(1)',opacity:.3}],{duration:ms});
+  spin.onfinish=()=>{angle=end;coin.style.transform=`rotateX(${end}deg)`;spin.cancel();result.textContent=heads?'HEADS':'TAILS';result.className='show';button.disabled=false;navigator.vibrate?.(60);if(voiceOn)say(heads?'Heads':'Tails');};
  };
 }
 // ---------- 3 gully rules ----------
@@ -242,12 +252,47 @@ function linkResult(){
  $('okLink').onclick=()=>{closeModal();adminWrite('tournament/matches/'+id,{...t,sa,sb,result},'Points table updated');};
 }
 // ---------- 13 expenses ----------
+const shareOf=e=>e.people?.length?Math.ceil(e.amount/e.people.length):0;
+function moneyBoard(){
+ const board={},row=n=>board[n]||={name:n,spent:0,due:0,missed:0};
+ expenses.forEach(e=>{
+  if(!e.people?.length)return;
+  row(e.who).spent+=e.amount;
+  e.people.forEach(n=>{const r=row(n);if(n!==e.who&&!e.paid?.[n]){r.due+=shareOf(e);r.missed++;}});
+ });
+ return Object.values(board);
+}
+const saveMoney=()=>{store('gcm_expenses',expenses);};
+async function shareText(text){
+ try{
+  const share=native('Share');
+  if(share)return await share.share({text});
+  if(navigator.share)return await navigator.share({text});
+  await navigator.clipboard.writeText(text);toast('Copied');
+ }catch(e){console.warn('Share:',e);}
+}
 function kharcha(){
- const total=expenses.reduce((s,e)=>s+e.amount,0);
- tool('Kharcha',card(`<input id="exWhat" placeholder="Ball, tape, ground..." maxlength="40"><input id="exAmt" type="number" placeholder="Amount"><input id="exWho" placeholder="Who paid" maxlength="30"><button class="primary" id="exAdd" style="width:100%">Add</button>`)+card(`<h3>Total: Rs ${total}</h3><div class="field"><label>SPLIT BETWEEN HOW MANY</label><input id="exN" type="number" min="1"></div><p id="exEach" class="muted"></p>${expenses.map((e,i)=>`<div class="batrow"><span>${esc(e.what)} · ${esc(e.who)}</span><b>Rs ${e.amount} <button class="outline" data-del="${i}">Remove</button></b></div>`).join('')}`));
- $('exAdd').onclick=()=>{const what=$('exWhat').value.trim(),amount=Number($('exAmt').value),who=$('exWho').value.trim();if(!what||!(amount>0))return toast('Enter item and amount');expenses.push({what,amount,who});store('gcm_expenses',expenses);kharcha();};
- $('exN').oninput=()=>{const n=+$('exN').value;$('exEach').textContent=n>0?`Each pays Rs ${Math.ceil(total/n)}`:'';};
- $('toolBody').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{expenses.splice(+b.dataset.del,1);store('gcm_expenses',expenses);kharcha();});
+ const board=moneyBoard(),total=expenses.reduce((s,e)=>s+e.amount,0),debtors=board.filter(r=>r.due>0).sort((a,b)=>b.due-a.due);
+ const next=[...board].sort((a,b)=>a.spent-b.spent||b.due-a.due)[0];
+ const last=[...expenses].reverse().find(e=>e.people?.length);
+ const lastUnpaid=last?last.people.filter(n=>n!==last.who&&!last.paid?.[n]):[];
+ const names=[...new Set([...db.players,...board.map(r=>r.name)])];
+ const summary=card(`<div class="money-top"><div><small>Total kharcha</small><b>Rs ${total}</b></div><div><small>Baqaya</small><b>Rs ${debtors.reduce((s,r)=>s+r.due,0)}</b></div></div>`
+  +(last?`<p><b>Pichli baar (${esc(last.what)}) nahi diye:</b> ${lastUnpaid.map(esc).join(', ')||'Sab ne de diye'}</p>`:'')
+  +(next?`<p><b>Agli baari:</b> ${esc(next.name)} (ab tak Rs ${next.spent} kharch kiye)</p>`:''))
+  +(board.length?card('<h3>Hisaab</h3>'+[...board].sort((a,b)=>b.due-a.due).map(r=>`<div class="batrow"><span>${esc(r.name)}<br><small class="muted">kharch kiya Rs ${r.spent}</small></span><b style="color:${r.due?'#b91c1c':'#15803d'}">${r.due?`dene hain Rs ${r.due} (${r.missed} baar)`:'clear'}</b></div>`).join('')+(debtors.length?'<button class="primary" id="exRemind" style="width:100%;margin-top:10px">WhatsApp par yaad dilayein</button>':'')):'');
+ const form=card(`<h3>Naya kharcha</h3><input id="exWhat" placeholder="Ball, tape, ground..." maxlength="40"><input id="exAmt" type="number" inputmode="numeric" placeholder="Amount (Rs)"><div class="field"><label>KIS NE KHARCH KIYA</label><input id="exWho" list="exNames" maxlength="30"><datalist id="exNames">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist></div><div class="field"><label>KIN MEIN BATEGA</label><div class="chips">${names.map(n=>`<label><input type="checkbox" value="${esc(n)}">${esc(n)}</label>`).join('')||'<span class="muted">Pehle Manage Players mein naam daalein</span>'}</div></div><button class="primary" id="exAdd" style="width:100%">Add</button>`);
+ const history=[...expenses.entries()].reverse().map(([i,e])=>card(`<b>${esc(e.what)} - Rs ${e.amount}</b><p class="muted">${esc(e.date||'')} - ${esc(e.who)} ne kharch kiya${e.people?.length?` - har ek Rs ${shareOf(e)}`:''}</p><div class="chips">${(e.people||[]).filter(n=>n!==e.who).map(n=>`<button class="${e.paid?.[n]?'primary':'outline'}" data-pay="${i}" data-name="${esc(n)}">${esc(n)}: ${e.paid?.[n]?'de diya':'nahi diya'}</button>`).join('')}</div><button class="outline" data-del="${i}" style="margin-top:8px">Delete</button>`)).join('');
+ tool('Kharcha',summary+form+history);
+ $('exAdd').onclick=()=>{
+  const what=$('exWhat').value.trim(),amount=Number($('exAmt').value),who=$('exWho').value.trim(),people=[...$('toolBody').querySelectorAll('.chips input:checked')].map(x=>x.value);
+  if(!what||!(amount>0)||!who)return toast('Cheez, amount aur naam likhein');
+  if(!people.length)return toast('Kin mein batega, select karein');
+  expenses.push({what,amount,who,people,paid:{},date:new Date().toLocaleDateString()});saveMoney();kharcha();
+ };
+ if($('exRemind'))$('exRemind').onclick=()=>shareText('Gully Cricket hisaab:\n'+debtors.map(r=>`${r.name}: Rs ${r.due} baqaya`).join('\n'));
+ $('toolBody').querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{const e=expenses[+b.dataset.pay];e.paid||={};e.paid[b.dataset.name]=!e.paid[b.dataset.name];saveMoney();const y=scrollY;kharcha();scrollTo(0,y);});
+ $('toolBody').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(!confirm('Delete this entry?'))return;expenses.splice(+b.dataset.del,1);saveMoney();kharcha();});
 }
 // ---------- 14 who is coming ----------
 let rsvpRef=null;
@@ -297,7 +342,7 @@ moveTo(2,$('tourButton'));
 [['link','Match to Tournament',linkResult],['bracket','Make Knockout',knockout]].forEach(x=>item(2,...x).dataset.admin='1');
 [['money','Kharcha',kharcha],['hand','Who is coming?',coming],['bell','Reminder',reminder],['photo','Gallery',gallery]].forEach(x=>item(2,...x));
 moveTo(2,$('customButtons'));
-const darkBtn=item(3,'moon','',()=>{darkOn=!darkOn;store('gcm_dark',darkOn);labels();});
+const darkBtn=item(3,'moon','',()=>inkSwitch(darkBtn,()=>{darkOn=!darkOn;store('gcm_dark',darkOn);labels();}));
 moveTo(3,backupBtn);moveTo(3,supportBtn);moveTo(3,$('adminButton'));
 oldRows.forEach(r=>{if(r&&!r.children.length)r.remove();});
 moveTo(3,[...document.querySelectorAll('#home .card')].find(c=>c.querySelector('h3')?.textContent==='Quick guide'));
@@ -322,6 +367,7 @@ $('admin').querySelector('.card').insertAdjacentHTML('beforebegin',`<div class="
 const validServer=u=>/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u||'');
 const baseFill=fillAdminExtras;
 window.fillAdminExtras=function(){baseFill();$('ntUrl').value=appUi.pushUrl||'';};
+$('adminBanner').closest('.card').querySelector('h3').insertAdjacentHTML('afterend','<p class="muted">Banner: photo shown on the home screen. Notice: a short warning box on home. Update: paste the new APK link and its build number; phones with an older build see a download popup.</p>');
 $('ntSave').onclick=()=>{const url=$('ntUrl').value.trim();if(!validServer(url))return toast('Paste the link ending in /exec');adminWrite('pushUrl',url,'Link saved');};
 $('ntTop').onclick=()=>{
  const top=Object.values(appUi.leaderboard?.rows||{})[0]||getCareerStats().filter(s=>s.matches).sort((a,b)=>b.runs-a.runs)[0];
@@ -500,16 +546,6 @@ document.addEventListener('pointerdown',e=>{
  b.appendChild(i);setTimeout(()=>i.remove(),520);
 },{passive:true});
 
-// ---------- home: live content first ----------
-function tidyHome(){
- const busy=!!(appUi.poll||appUi.notice||announcement?.enabled);
- document.querySelector('#home .hero').style.display=busy?'none':'';
-}
-const basePoll=renderPoll;window.renderPoll=function(){basePoll();tidyHome();};
-const baseNews=renderAnnouncement;window.renderAnnouncement=function(){baseNews();tidyHome();};
-$('home').insertBefore($('pollCard'),$('home').firstElementChild);
-tidyHome();
-
 // ---------- custom overs ----------
 const baseStep=renderStep;
 window.renderStep=function(){
@@ -526,3 +562,91 @@ window.renderStep=function(){
  if(!listed){custom.value=box.value=draft.overs;custom.selected=true;}
  toggle();
 };
+
+// ---------- ink transition ----------
+function inkSwitch(from,change){
+ if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return change();
+ const r=from.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+ const end=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+ document.startViewTransition(change).ready.then(()=>{
+  document.documentElement.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${end}px at ${x}px ${y}px)`]},{duration:1000,easing:'cubic-bezier(.45,.05,.3,1)',pseudoElement:'::view-transition-new(root)'});
+ }).catch(e=>console.warn('Ink:',e));
+}
+
+// ---------- status bar strip ----------
+document.body.insertAdjacentHTML('beforeend','<div id="statusStrip"></div>');
+const bar=native('StatusBar');
+if(bar){bar.setStyle({style:'DARK'}).catch(()=>{});bar.setBackgroundColor({color:'#000000'}).catch(()=>{});}
+
+// ---------- account: on home only until connected ----------
+const accountCard=document.querySelector('.account-card');
+const logoutButton=document.createElement('button');
+logoutButton.className='outline';logoutButton.textContent='Logout';logoutButton.style.cssText='width:100%;margin-top:8px';
+accountCard.appendChild(logoutButton);
+logoutButton.onclick=()=>{
+ openModal('<h3>Logout?</h3><p>Your players and matches stay on this phone.</p><div class="actions"><button class="secondary" onclick="closeModal()">Cancel</button><button class="danger" id="logoutOk">Logout</button></div>');
+ $('logoutOk').onclick=async()=>{
+  closeModal();
+  try{await native('FirebaseAuthentication')?.signOut();}catch(e){console.warn(e);}
+  try{await fbAuth.signOut();store('gcm_signed',false);updateAccountUI();placeAccount(false);adminOnly();toast('Logged out');show('home');}
+  catch(e){console.warn(e);toast('Could not logout');}
+ };
+};
+function placeAccount(signed){
+ if(signed)panes[3].prepend(accountCard);
+ else $('home').insertBefore(accountCard,$('home').querySelector('.home-grid'));
+ logoutButton.style.display=signed?'':'none';
+}
+const baseAccountUI=updateAccountUI;
+window.updateAccountUI=function(){
+ baseAccountUI();
+ const u=fbAuth?.currentUser;
+ if(!u)return;
+ const signed=!u.isAnonymous;
+ store('gcm_signed',signed);
+ if(signed)$('accountStatus').textContent=u.email||u.displayName||'Signed in';
+ placeAccount(signed);
+};
+
+// ---------- home layout ----------
+const homeGrid=document.createElement('div');homeGrid.className='home-grid';
+const homeButton=(selector,icon)=>{
+ const b=document.querySelector(selector);if(!b)return;
+ const label=b.textContent.replace(/^[^A-Za-z]+/,'');
+ b.innerHTML=ic(icon)+'<span>'+esc(label)+'</span>';b.removeAttribute('style');homeGrid.appendChild(b);
+};
+const oldGrids=[...document.querySelectorAll('#home > .grid')];
+homeButton('button[onclick="newMatch()"]','plus');
+homeButton('button[onclick="openJoinLiveModal()"]','live');
+homeButton(`button[onclick="show('players')"]`,'team');
+homeButton(`button[onclick="show('career')"]`,'user');
+homeButton(`button[onclick="show('presets')"]`,'rules');
+homeButton(`button[onclick="show('history')"]`,'calendar');
+homeButton(`button[onclick="show('settings')"]`,'menu');
+$('home').querySelector('.hero').after($('bannerImage'),$('noticeCard'),$('announcementCard'),homeGrid,$('pollCard'));
+oldGrids.forEach(g=>g.remove());
+placeAccount(read('gcm_signed',false));
+if(fbAuth)fbAuth.onAuthStateChanged(()=>updateAccountUI());
+
+document.head.insertAdjacentHTML('beforeend',`<style>
+#statusStrip{position:fixed;top:0;left:0;right:0;height:var(--safe-top);background:#000;z-index:2147483000;pointer-events:none}
+html.dark #statusStrip{background:#fff}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+header .brand{font-size:16px}header .brand-logo{width:40px;height:40px}
+.home-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.home-grid>button{margin:0;min-height:48px;padding:8px 6px;font-size:14px;display:flex;align-items:center;justify-content:center;gap:4px}
+.home-grid>button:first-child{grid-column:span 2}
+.pane>.account-card{display:block}.pane>.account-card>button{width:100%;margin-top:8px!important}
+.home-grid>button:first-child{min-height:56px;font-size:16px}
+#home #pollOptions{display:grid;grid-template-columns:1fr 1fr;gap:8px}#home #pollOptions button{margin:0!important;padding:10px 6px}
+.toss-stage{height:250px;position:relative;perspective:900px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:24px}
+#coin3d{width:120px;height:120px;position:relative;transform-style:preserve-3d;z-index:1}
+#coin3d .face{position:absolute;inset:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;letter-spacing:1px;color:#5b3b05;background:radial-gradient(circle at 35% 30%,#fff3bf,#e8b93c 55%,#9a6b12);border:6px solid #b8862b;box-shadow:inset 0 0 0 3px #ffe69a;backface-visibility:hidden}
+#coin3d .tail{transform:rotateX(180deg);background:radial-gradient(circle at 35% 30%,#fff,#c9ced8 55%,#7b8292);border-color:#8a91a1;box-shadow:inset 0 0 0 3px #e8ebf1;color:#2b3040}
+#coinShadow{position:absolute;bottom:8px;width:110px;height:14px;border-radius:50%;background:#000;opacity:.3;filter:blur(4px)}
+#tossResult{text-align:center;font-size:30px;font-weight:900;margin:8px 0 14px}#tossResult.show{animation:rise .45s ease both}
+html.dark #coin3d{filter:invert(1) hue-rotate(180deg)}
+.money-top{display:grid;grid-template-columns:1fr 1fr;gap:8px}.money-top div{background:var(--soft);border-radius:12px;padding:10px}.money-top b{display:block;font-size:22px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips label{display:flex;gap:4px;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:20px}.chips input{width:auto;margin:0}.chips button{font-size:12px;padding:7px 10px}
+</style>`);
+updateAccountUI();
