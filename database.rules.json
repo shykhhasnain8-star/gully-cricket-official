@@ -7,13 +7,31 @@
     "matches": {
       "$matchId": {
         ".read": "auth != null",
-        ".write": "auth != null && (!data.exists() || data.child('meta/ownerUid').val() === auth.uid) && newData.child('meta/ownerUid').val() === auth.uid"
+        ".write": "auth != null && root.child('blocked').child(auth.uid).val() !== true && (!data.exists() || data.child('meta/ownerUid').val() === auth.uid) && newData.child('meta/ownerUid').val() === auth.uid"
       }
     },
     "playerAccounts": {
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && root.child('blocked').child(auth.uid).val() !== true"
+      }
+    },
+    "users": {
+      ".read": "auth != null && auth.token.email === 'shykhhasnain8@gmail.com' && auth.token.email_verified === true",
+      "$uid": {
         ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "blocked": {
+      ".read": "auth != null && auth.token.email === 'shykhhasnain8@gmail.com' && auth.token.email_verified === true",
+      ".write": "auth != null && auth.token.email === 'shykhhasnain8@gmail.com' && auth.token.email_verified === true"
+    },
+    "votes": {
+      "$poll": {
+        ".read": "auth != null",
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid && auth.token.email_verified === true && !data.exists() && root.child('blocked').child(auth.uid).val() !== true"
+        }
       }
     }
   }

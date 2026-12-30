@@ -8,6 +8,8 @@
 <link rel="icon" type="image/png" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2226%22%20fill%3D%22%23111%22%2F%3E%3Cpath%20d%3D%22M35%2094%2078%2025l13%208-43%2069z%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22m76%2025%208-13%2013%208-8%2013z%22%20fill%3D%22%23ddd%22%2F%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%2288%22%20r%3D%2220%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M77%2075q22%2013%2022%2027M73%2084q17%2010%2017%2022%22%20fill%3D%22none%22%20stroke%3D%22%23c22%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M28%20104h72%22%20stroke%3D%22%23777%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2226%22%20fill%3D%22%23111%22%2F%3E%3Cpath%20d%3D%22M35%2094%2078%2025l13%208-43%2069z%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22m76%2025%208-13%2013%208-8%2013z%22%20fill%3D%22%23ddd%22%2F%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%2288%22%20r%3D%2220%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M77%2075q22%2013%2022%2027M73%2084q17%2010%2017%2022%22%20fill%3D%22none%22%20stroke%3D%22%23c22%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M28%20104h72%22%20stroke%3D%22%23777%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%3C/svg%3E">
 <style>
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Regular.ttf);font-weight:400}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Bold.ttf);font-weight:600 900}
 :root{
  --ink:#111;--muted:#686868;--line:#e5e5e5;--soft:#f4f4f4;--white:#fff;--black:#111;--radius:18px;
  --ease-spring:cubic-bezier(0.22,1,0.36,1);
@@ -16,7 +18,7 @@
  --safe-top:env(safe-area-inset-top,0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+body{margin:0;background:#fff;color:var(--ink);font-family:Poppins,Arial,sans-serif;overflow-x:hidden}
 button,input,select,textarea{font:inherit}
 button{
  cursor:pointer;border:0;border-radius:14px;padding:13px 16px;font-weight:700;
@@ -79,32 +81,32 @@ p{color:var(--muted);line-height:1.5}
 .card{border:1px solid var(--line);border-radius:var(--radius);padding:16px;background:#fff;margin:10px 0;transition:transform .22s var(--ease-spring),box-shadow .22s var(--ease-smooth),border-color .2s}
 .card:hover{border-color:#d2d2d2;box-shadow:0 8px 22px rgba(0,0,0,0.04)}
 
-.primary{background:#111;color:#fff}
+.primary{background:var(--ink);color:#fff}
 .primary:hover{background:#222;box-shadow:0 8px 20px rgba(0,0,0,0.18)}
-.secondary{background:var(--soft);color:#111}
+.secondary{background:var(--soft);color:var(--ink)}
 .secondary:hover{background:#ebebeb}
-.outline{background:#fff;border:1px solid var(--line);color:#111}
+.outline{background:#fff;border:1px solid var(--line);color:var(--ink)}
 .outline:hover{background:#fafafa;border-color:#ccc}
 .danger{background:#fff0f0;color:#a40000}
 .danger:hover{background:#ffe2e2}
 .wide{width:100%}.stack{display:grid;gap:10px}
 .field{display:grid;gap:7px;margin:12px 0}.field label{font-size:12px;color:var(--muted);font-weight:700}
-input,select,textarea{width:100%;border:1px solid var(--line);border-radius:13px;padding:13px;background:#fff;color:#111;outline:none;transition:border-color .2s var(--ease-smooth),box-shadow .2s var(--ease-smooth),transform .18s var(--ease-spring)}
-input:focus,select:focus,textarea:focus{border-color:#111;box-shadow:0 0 0 3px rgba(17,17,17,0.08)}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:13px;padding:13px;background:#fff;color:var(--ink);outline:none;transition:border-color .2s var(--ease-smooth),box-shadow .2s var(--ease-smooth),transform .18s var(--ease-spring)}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(17,17,17,0.08)}
 textarea{min-height:140px;font-family:monospace;font-size:12px;resize:vertical}
 .row{display:flex;gap:9px;align-items:center}.row>*{flex:1}
 .player-list{display:grid;gap:8px}
 .player{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);padding:12px;border-radius:13px;animation:cardPop .38s var(--ease-spring) both;transition:transform .2s var(--ease-spring),background-color .2s}
 .player:hover{background:#fcfcfc;transform:translateX(2px)}
-.player label{display:flex;align-items:center;gap:10px;flex:1}.player input{width:18px;height:18px;accent-color:#111;transition:transform .16s var(--ease-pop)}
+.player label{display:flex;align-items:center;gap:10px;flex:1}.player input{width:18px;height:18px;accent-color:var(--ink);transition:transform .16s var(--ease-pop)}
 .player input:checked{transform:scale(1.15)}
 
 .muted{color:var(--muted);font-size:12px}
 .stepbar{height:5px;background:var(--soft);border-radius:99px;overflow:hidden;margin:12px 0 20px}
-.stepbar span{display:block;height:100%;background:#111;transition:width .38s var(--ease-spring)}
+.stepbar span{display:block;height:100%;background:var(--ink);transition:width .38s var(--ease-spring)}
 .actions{display:flex;gap:9px;margin-top:18px}.actions button{flex:1}
 
-.scoretop{background:#111;color:#fff;border-radius:22px;padding:20px;margin:8px 0 12px;box-shadow:0 12px 28px rgba(0,0,0,0.12);animation:cardPop .4s var(--ease-spring) both}
+.scoretop{background:var(--ink);color:#fff;border-radius:22px;padding:20px;margin:8px 0 12px;box-shadow:0 12px 28px rgba(0,0,0,0.12);animation:cardPop .4s var(--ease-spring) both}
 .scoretop .score{font-size:42px;font-weight:900;letter-spacing:-2px;display:inline-block}
 .scoretop .score.bump{animation:scoreBump .36s var(--ease-pop)}
 .bowler-focus{background:#1e1e1e;color:#fff;border-radius:13px;padding:8px 12px;margin-top:8px;transition:transform .25s var(--ease-spring),background-color .2s}
@@ -114,8 +116,8 @@ textarea{min-height:140px;font-family:monospace;font-size:12px;resize:vertical}
 .scoretop .sub{color:#cfcfcf;font-size:12px;margin-top:4px}
 
 .live-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;background:var(--soft);border:1px solid var(--line);border-radius:15px;padding:10px 12px;margin:8px 0 12px}
-.live-pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:900;letter-spacing:.6px;padding:5px 10px;border-radius:99px;background:#fff;border:1px solid var(--line);color:#111}
-.live-pill.on{background:#111;color:#fff;border-color:#111}
+.live-pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:900;letter-spacing:.6px;padding:5px 10px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+.live-pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .live-dot{width:8px;height:8px;border-radius:50%;background:#999}
 .live-pill.on .live-dot{background:#38ef7d;box-shadow:0 0 8px rgba(56,239,125,0.85)}
 
@@ -124,7 +126,7 @@ textarea{min-height:140px;font-family:monospace;font-size:12px;resize:vertical}
 .ball-track{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .ball-chip{min-width:30px;height:30px;padding:0 8px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;background:#2b2b2b;color:#fff;border:1px solid #3c3c3c;animation:cardPop .25s var(--ease-pop) both}
 .ball-chip.dot{background:#242424;color:#aaa}
-.ball-chip.bnd{background:#fff;color:#111;border-color:#fff}
+.ball-chip.bnd{background:#fff;color:var(--ink);border-color:#fff}
 .ball-chip.wkt{background:#d92626;color:#fff;border-color:#d92626}
 .ball-chip.ext{background:#3a3214;color:#ffd859;border-color:#6b591d}
 .ball-chip.min{background:#471414;color:#ff9c9c;border-color:#7d2323}
@@ -137,7 +139,7 @@ textarea{min-height:140px;font-family:monospace;font-size:12px;resize:vertical}
 .scorebtn.minus{background:#fff0f0;color:#a40000;border:1px solid #ffd6d6}
 .scorebtn.minus:hover{background:#ffe2e2}
 .scorebtn.minus small{color:#b83232}
-.scorebtn.wicket{background:#111;color:#fff;animation:pulseGlow 2.4s infinite}
+.scorebtn.wicket{background:var(--ink);color:#fff;animation:pulseGlow 2.4s infinite}
 .scorebtn.wicket:hover{background:#242424}
 .scorebtn.wicket small{color:#ddd}
 
@@ -162,7 +164,7 @@ textarea{min-height:140px;font-family:monospace;font-size:12px;resize:vertical}
 @media(max-width:420px){#scorecard .card{padding:11px}.batrow{grid-template-columns:minmax(0,1fr) minmax(92px,auto);gap:5px}.batrow b{font-size:11px}}
 .support-number{background:#f4f4f4;border:1px solid #e5e5e5;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;margin:12px 0}
 .support-number span{font-size:10px;letter-spacing:1.3px;color:#686868;font-weight:800}
-.support-number strong{font-size:22px;letter-spacing:.3px;color:#111}
+.support-number strong{font-size:22px;letter-spacing:.3px;color:var(--ink)}
 .support-button{display:flex;align-items:center;justify-content:center;gap:9px;text-align:center;text-decoration:none;min-height:50px;border-radius:14px;box-shadow:0 5px 14px rgba(0,0,0,.12)}
 .career-search{margin:10px 0 14px}.career-player{border:1px solid var(--line);border-radius:15px;padding:13px 14px;margin:8px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;transition:.2s}.career-player:active{transform:scale(.98);background:var(--soft)}.career-player small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.career-player .career-open{font-size:11px;color:#777;font-weight:800;white-space:nowrap}.account-card{display:flex;align-items:center;justify-content:space-between;gap:12px}.account-card p{margin:4px 0}.account-card button{flex-shrink:0}
 .tabs{display:flex;gap:7px;flex-wrap:wrap}.tabs button{padding:9px 12px;font-size:12px}
@@ -177,20 +179,20 @@ textarea{min-height:140px;font-family:monospace;font-size:12px;resize:vertical}
 
 .form-strip{display:flex;gap:5px;align-items:center;margin-top:8px;flex-wrap:wrap}
 .form-dot{width:24px;height:24px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:900}
-.form-dot.w{background:#111;color:#fff}
+.form-dot.w{background:var(--ink);color:#fff}
 .form-dot.l{background:#fff0f0;color:#a40000;border:1px solid #ffd6d6}
 .form-dot.t{background:var(--soft);color:#444;border:1px solid var(--line)}
 
 .section-head{display:flex;align-items:center;justify-content:space-between;margin:14px 0 8px}
 .section-head span{font-size:11px;font-weight:900;letter-spacing:1.2px;color:var(--muted)}
 
-.summary-box{background:var(--soft);border-radius:14px;padding:14px;font-size:12px;line-height:1.6;white-space:pre-wrap;color:#111;border:1px solid var(--line)}
-.poster-preview{width:100%;border-radius:16px;border:1px solid var(--line);box-shadow:0 10px 24px rgba(0,0,0,0.08);margin-top:12px;display:block;background:#111}
+.summary-box{background:var(--soft);border-radius:14px;padding:14px;font-size:12px;line-height:1.6;white-space:pre-wrap;color:var(--ink);border:1px solid var(--line)}
+.poster-preview{width:100%;border-radius:16px;border:1px solid var(--line);box-shadow:0 10px 24px rgba(0,0,0,0.08);margin-top:12px;display:block;background:var(--ink)}
 
 .toast{
  position:fixed;bottom:20px;left:50%;
  transform:translate(-50%,16px) scale(0.92);
- background:#111;color:#fff;padding:12px 18px;border-radius:99px;font-size:13px;
+ background:var(--ink);color:#fff;padding:12px 18px;border-radius:99px;font-size:13px;
  opacity:0;pointer-events:none;
  transition:opacity .24s var(--ease-smooth),transform .34s var(--ease-pop);
  z-index:45;box-shadow:0 10px 25px rgba(0,0,0,0.22);
@@ -201,10 +203,10 @@ textarea{min-height:140px;font-family:monospace;font-size:12px;resize:vertical}
 .loading.hide{opacity:0;transform:scale(1.04);pointer-events:none}
 .loaderbox{text-align:center;animation:cardPop .6s var(--ease-spring) both}
 .brand-wrap{display:flex;align-items:center;gap:11px}
-.brand-logo{width:42px;height:42px;border-radius:12px;border:1.5px solid #111;background:#fff;padding:5px;object-fit:contain;box-shadow:3px 3px 0 #e5e5e5;flex-shrink:0}
-.credit-badge{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:6px 11px;font-size:10px;font-weight:900;letter-spacing:1px;color:#111;white-space:nowrap}
+.brand-logo{width:42px;height:42px;border-radius:12px;border:1.5px solid var(--ink);background:#fff;padding:5px;object-fit:contain;box-shadow:3px 3px 0 #e5e5e5;flex-shrink:0}
+.credit-badge{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:6px 11px;font-size:10px;font-weight:900;letter-spacing:1px;color:var(--ink);white-space:nowrap}
 .credit-badge img{width:14px;height:14px;object-fit:contain}
-.splash-mark{width:88px;height:88px;border:2px solid #111;border-radius:24px;display:grid;place-items:center;padding:10px;background:#fff;margin:0 auto 18px;box-shadow:7px 7px 0 #ddd;animation:floatMark 2.2s ease-in-out infinite}
+.splash-mark{width:88px;height:88px;border:2px solid var(--ink);border-radius:24px;display:grid;place-items:center;padding:10px;background:#fff;margin:0 auto 18px;box-shadow:7px 7px 0 #ddd;animation:floatMark 2.2s ease-in-out infinite}
 .splash-mark img{width:100%;height:100%;object-fit:contain}
 @keyframes floatMark{
  0%,100%{transform:translateY(0)}
@@ -213,7 +215,7 @@ textarea{min-height:140px;font-family:monospace;font-size:12px;resize:vertical}
 .splash-by{font-size:10px;letter-spacing:4px;font-weight:800;color:#888}
 .splash-title{font-size:28px;font-weight:1000;letter-spacing:-1.5px;margin-top:8px}
 .splash-sub{font-size:14px;font-weight:900;letter-spacing:7px;margin:3px 0 24px}
-.spinner{width:34px;height:34px;border:3px solid #eee;border-top-color:#111;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 14px}
+.spinner{width:34px;height:34px;border:3px solid #eee;border-top-color:var(--ink);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 14px}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 .modal-backdrop{
@@ -249,6 +251,13 @@ footer{text-align:center;color:#aaa;font-size:11px;padding:25px 0 5px}
  #scorecard .card, #scorecard .summary-box { break-inside:avoid; box-shadow:none !important; }
  #scorecard * { color:#000 !important; }
 }
+
+body[data-theme=blue]{--ink:#14325c;--black:#14325c;--soft:#edf2f9;--line:#d9e2ef}
+body[data-theme=green]{--ink:#14503a;--black:#14503a;--soft:#ecf5f0;--line:#d7e8df}
+body[data-theme=purple]{--ink:#40276b;--black:#40276b;--soft:#f2eef9;--line:#e2daef}
+.primary:hover{background:var(--ink)}
+.account-card>div{min-width:0;overflow-wrap:anywhere}
+@media (max-width:420px){header .brand{font-size:15px}header .credit-badge{font-size:8px;letter-spacing:0}}
 </style>
 <script src="https://www.gstatic.com/firebasejs/11.6.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/11.6.0/firebase-auth-compat.js"></script>
@@ -261,7 +270,11 @@ footer{text-align:center;color:#aaa;font-size:11px;padding:25px 0 5px}
 
 <section id="home" class="screen active">
  <div class="hero"><span class="badge">WELCOME</span><h1>Ready for a match?</h1><p>Set your teams, win the toss and start scoring your gully cricket match offline or live.</p></div>
+ <img id="bannerImage" alt="" style="display:none;width:100%;border-radius:18px;margin-bottom:10px">
+ <div class="card" id="noticeCard" style="display:none"><b>⚠️ Notice</b><p id="noticeText" style="white-space:pre-wrap"></p></div>
  <div class="card" id="announcementCard" style="display:none"><h3 id="announcementTitle"></h3><p class="muted" id="announcementMessage" style="white-space:pre-wrap"></p><a id="announcementLink" target="_blank" rel="noopener">Open link</a></div>
+ <div class="card" id="pollCard" style="display:none"><h3 id="pollQuestion"></h3><div id="pollOptions"></div></div>
+ <button class="secondary" id="tourButton" style="display:none;width:100%;margin-bottom:10px" onclick="show('tournament')"></button>
  <div id="customButtons"></div>
  <button class="secondary" id="leaderButton" style="display:none;width:100%;margin-bottom:10px" onclick="show('leaderboard')">🏆 Top Scorers</button>
  <button class="primary" id="adminButton" style="display:none;width:100%;margin-bottom:10px" onclick="openAdmin()">Admin Panel</button>
@@ -282,6 +295,7 @@ footer{text-align:center;color:#aaa;font-size:11px;padding:25px 0 5px}
  </div>
  <div class="grid" style="margin-top:10px">
   <button class="outline wide" style="grid-column:span 2" onclick="show('appSupport')">App Support</button>
+  <button class="outline wide" style="grid-column:span 2" onclick="show('settings')">⚙️ Settings</button>
  </div>
  <div class="card"><h3>Quick guide</h3><p class="muted">Score offline anytime. Tap Watch Live Match with a Match ID or link to follow live scorecards, or start a live match as scorer to share updates in real time.</p></div>
 </section>
@@ -337,10 +351,37 @@ footer{text-align:center;color:#aaa;font-size:11px;padding:25px 0 5px}
   <button class="primary" style="width:100%" onclick="addPage()">Add button</button>
   <div id="adminPages"></div>
  </div>
+ <div class="card"><h3>Banner, notice & update</h3>
+  <div class="field"><label>BANNER IMAGE LINK (https://)</label><input id="adminBanner"></div>
+  <div class="field"><label>NOTICE (EMPTY = HIDDEN)</label><input id="adminNotice" maxlength="300"></div>
+  <div class="field"><label>UPDATE: APK DOWNLOAD LINK</label><input id="adminUpdateLink"></div>
+  <div class="field"><label>UPDATE: NEW BUILD NUMBER</label><input id="adminBuild" type="number"></div>
+  <button class="primary" style="width:100%" onclick="saveNotices()">Save</button>
+ </div>
+ <div class="card"><h3>Tournament</h3>
+  <div class="field"><label>TOURNAMENT NAME</label><div class="row"><input id="tourTitle" maxlength="40"><button class="secondary" onclick="adminWrite('tournament/name',$('tourTitle').value.trim(),'Saved')">Save</button></div></div>
+  <div class="field"><label>NEW MATCH</label><input id="tourA" placeholder="Team A" maxlength="30"><input id="tourB" placeholder="Team B" maxlength="30"><input id="tourDate" placeholder="Date / time" maxlength="40"></div>
+  <button class="primary" style="width:100%" onclick="addTourMatch()">Add match</button><div id="adminMatches"></div>
+ </div>
+ <div class="card"><h3>Poll</h3>
+  <div class="field"><label>QUESTION</label><input id="pollQ" maxlength="120"></div>
+  <div class="field"><label>OPTIONS (ONE PER LINE)</label><textarea id="pollOpts" rows="4" style="width:100%"></textarea></div>
+  <button class="primary" style="width:100%" onclick="savePoll()">Start poll</button>
+  <button class="outline" style="width:100%;margin-top:8px" onclick="adminWrite('poll',null,'Poll removed')">Remove poll</button>
+ </div>
+ <div class="card"><h3>Users</h3><button class="secondary" style="width:100%" onclick="loadUsers()">Show users</button><div id="userList"></div></div>
  <div class="card"><h3>Top Scorers</h3><p class="muted">Publishes the top 20 from the career stats saved on this phone.</p>
   <button class="primary" style="width:100%" onclick="publishLeaderboard()">Publish leaderboard</button>
   <button class="outline" style="width:100%;margin-top:8px" onclick="adminWrite('leaderboard',null,'Leaderboard removed')">Remove leaderboard</button>
  </div>
+</section>
+
+<section id="tournament" class="screen">
+ <button class="outline" onclick="show('home')">← Back</button><h1 id="tourName"></h1><div class="card" id="tourTable"></div><div id="tourMatches"></div>
+</section>
+
+<section id="settings" class="screen">
+ <button class="outline" onclick="show('home')">← Back</button><h1>Settings</h1><p>Choose your theme.</p><div class="card" id="themeList"></div>
 </section>
 
 <section id="leaderboard" class="screen">
@@ -1085,6 +1126,7 @@ function openAdmin(){
  $('adminLink').value=a.link||'';
  $('adminEnabled').checked=a.enabled!==false;
  fillAdminHome();
+ fillAdminExtras();
  show('admin');
 }
 async function saveAnnouncement(){
@@ -1115,6 +1157,7 @@ function renderAppUi(){
  $('adminPages').innerHTML=pages.map(([id,x])=>`<div class="batrow"><span>${esc(x.title)}</span><button class="outline" data-page="${esc(id)}">Delete</button></div>`).join('');
  $('adminPages').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(confirm('Delete this button from all phones?'))adminWrite('pages/'+b.dataset.page,null,'Deleted');});
  const board=appUi.leaderboard,rows=Object.values(board?.rows||{});
+ window.renderExtras?.();
  $('leaderButton').style.display=rows.length?'':'none';
  $('leaderDate').textContent=board?.updatedAt?'Updated '+new Date(board.updatedAt).toLocaleDateString():'';
  $('leaderList').innerHTML=rows.map((r,i)=>`<div class="card"><div class="batrow"><b>${i+1}. ${esc(r.name)}</b><b>${Number(r.runs)||0} runs</b></div><p class="muted">${Number(r.matches)||0} matches · best ${Number(r.best)||0} · ${Number(r.wickets)||0} wickets</p></div>`).join('');
@@ -2524,5 +2567,136 @@ window.addEventListener('load',()=>{
 });
 document.addEventListener('DOMContentLoaded',()=>setTimeout(dismissLoader,1500));
 setTimeout(dismissLoader,2500);
+</script>
+<script>
+// --- THEMES ---
+const THEMES=[['original','Original','#111111'],['blue','Blue','#14325c'],['green','Green','#14503a'],['purple','Purple','#40276b']];
+function applyTheme(name){
+ const t=THEMES.find(x=>x[0]===name)||THEMES[0];
+ document.body.dataset.theme=t[0];
+ localStorage.setItem('gcm_theme',t[0]);
+ $('themeList').innerHTML=THEMES.map(([k,label,c])=>`<button class="outline" style="width:100%;margin-bottom:8px;text-align:left" onclick="applyTheme('${k}')"><span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:${c};vertical-align:middle;margin-right:10px"></span>${label}${k===t[0]?' ✓':''}</button>`).join('');
+}
+
+// --- TOURNAMENT, POLL, BANNER, NOTICE, UPDATE ---
+let pollRef=null,pollId=null,pollVotes={},updateShown=false;
+const isHttps=x=>/^https:\/\//i.test(x||'');
+function pointsTable(matches){
+ const t={},row=n=>t[n]||=({name:n,p:0,w:0,l:0,t:0,pts:0});
+ matches.forEach(m=>{
+  const a=row(m.a),b=row(m.b);
+  if(!m.result)return;
+  a.p++;b.p++;
+  if(m.result==='tie'){a.t++;b.t++;a.pts++;b.pts++;return;}
+  const [win,lose]=m.result==='a'?[a,b]:[b,a];
+  win.w++;win.pts+=2;lose.l++;
+ });
+ return Object.values(t).sort((x,y)=>y.pts-x.pts||y.w-x.w||x.name.localeCompare(y.name));
+}
+function renderTournament(){
+ const tour=appUi.tournament||{},list=Object.entries(tour.matches||{}),result=m=>m.result==='tie'?'Tie':m.result?(m.result==='a'?m.a:m.b)+' won':'Upcoming';
+ $('tourButton').style.display=list.length?'':'none';
+ $('tourButton').textContent='🏏 '+(tour.name||'Tournament');
+ $('tourName').textContent=tour.name||'Tournament';
+ $('tourTable').innerHTML='<table style="width:100%;border-collapse:collapse;text-align:center"><tr><th style="text-align:left">Team</th><th>P</th><th>W</th><th>L</th><th>T</th><th>Pts</th></tr>'+pointsTable(list.map(x=>x[1])).map(r=>`<tr><td style="text-align:left;padding:7px 0">${esc(r.name)}</td><td>${r.p}</td><td>${r.w}</td><td>${r.l}</td><td>${r.t}</td><td><b>${r.pts}</b></td></tr>`).join('')+'</table>';
+ $('tourMatches').innerHTML=list.map(([,m])=>`<div class="card"><b>${esc(m.a)} vs ${esc(m.b)}</b><p class="muted">${esc(m.date||'')} · ${esc(result(m))}</p></div>`).join('');
+ $('adminMatches').innerHTML=list.map(([id,m])=>`<div class="card"><b>${esc(m.a)} vs ${esc(m.b)}</b> <span class="muted">${esc(m.date||'')}</span><div class="row"><select data-result="${esc(id)}"><option value="">Upcoming</option><option value="a">${esc(m.a)} won</option><option value="b">${esc(m.b)} won</option><option value="tie">Tie</option></select><button class="outline" data-delete="${esc(id)}">Delete</button></div></div>`).join('');
+ $('adminMatches').querySelectorAll('select').forEach(x=>{x.value=tour.matches[x.dataset.result].result||'';x.onchange=()=>adminWrite('tournament/matches/'+x.dataset.result+'/result',x.value,'Result saved');});
+ $('adminMatches').querySelectorAll('[data-delete]').forEach(x=>x.onclick=()=>{if(confirm('Delete this match?'))adminWrite('tournament/matches/'+x.dataset.delete,null,'Deleted');});
+}
+async function addTourMatch(){
+ const a=$('tourA').value.trim(),b=$('tourB').value.trim();
+ if(!a||!b||a.toLowerCase()===b.toLowerCase())return toast('Enter two different teams');
+ if(await adminWrite('tournament/matches/m'+Date.now(),{a,b,date:$('tourDate').value.trim(),result:''},'Match added'))$('tourA').value=$('tourB').value=$('tourDate').value='';
+}
+function renderPoll(){
+ const poll=appUi.poll,card=$('pollCard');
+ card.style.display=poll?'':'none';
+ if(!poll)return;
+ if(pollId!==poll.id&&fbDb&&fbAuth?.currentUser){
+  pollRef?.off();pollId=poll.id;pollVotes={};
+  pollRef=fbDb.ref('votes/'+poll.id);
+  pollRef.on('value',s=>{pollVotes=s.val()||{};renderPoll();},e=>{console.warn('Poll:',e);pollId=null;});
+ }
+ const mine=pollVotes[fbAuth?.currentUser?.uid],votes=Object.values(pollVotes),voted=mine!==undefined&&mine!==null;
+ $('pollQuestion').textContent=poll.question;
+ $('pollOptions').innerHTML=poll.options.map((o,i)=>`<button class="${mine===i?'primary':'secondary'}" style="width:100%;margin-top:8px" onclick="vote(${i})" ${voted?'disabled':''}>${esc(o)}${voted?' — '+votes.filter(v=>v===i).length:''}</button>`).join('');
+}
+async function vote(i){
+ const u=fbAuth?.currentUser;
+ if(!u||u.isAnonymous)return toast('Sign in with Google to vote');
+ try{await fbDb.ref(`votes/${appUi.poll.id}/${u.uid}`).set(i);toast('Vote saved');}
+ catch(e){console.warn(e);toast('Could not save vote');}
+}
+async function savePoll(){
+ const question=$('pollQ').value.trim(),options=$('pollOpts').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,6);
+ if(!question||options.length<2)return toast('Enter a question and at least 2 options');
+ if(await adminWrite('poll',{id:'q'+Date.now(),question,options},'Poll is live'))$('pollQ').value=$('pollOpts').value='';
+}
+function renderNotices(){
+ $('noticeCard').style.display=appUi.notice?'':'none';
+ $('noticeText').textContent=appUi.notice||'';
+ const img=$('bannerImage');
+ if(isHttps(appUi.banner)){if(img.getAttribute('src')!==appUi.banner)img.src=appUi.banner;img.style.display='';}
+ else img.style.display='none';
+}
+async function checkForUpdate(){
+ const up=appUi.update,app=window.Capacitor?.isNativePlatform?.()?window.Capacitor.Plugins?.App:null;
+ if(!app||updateShown||!up||!isHttps(up.link))return;
+ try{
+  if(Number((await app.getInfo()).build)>=Number(up.build))return;
+  updateShown=true;
+  openModal(`<h3>New update available</h3><p>Please install the latest version.</p><div class="actions"><button class="secondary" onclick="closeModal()">Later</button><button class="primary" id="updateNow">Download</button></div>`);
+  $('updateNow').onclick=()=>window.open(up.link,'_blank');
+ }catch(e){console.warn('Update check:',e);}
+}
+function saveNotices(){
+ const banner=$('adminBanner').value.trim(),link=$('adminUpdateLink').value.trim(),build=Number($('adminBuild').value)||0;
+ if((banner&&!isHttps(banner))||(link&&!isHttps(link)))return toast('Links must start with https://');
+ adminWrite('banner',banner,'Saved');
+ adminWrite('notice',$('adminNotice').value.trim(),'Saved');
+ adminWrite('update',link&&build?{link,build}:null,'Saved on all phones');
+}
+function fillAdminExtras(){
+ $('adminBanner').value=appUi.banner||'';$('adminNotice').value=appUi.notice||'';
+ $('adminUpdateLink').value=appUi.update?.link||'';$('adminBuild').value=appUi.update?.build||'';
+ $('tourTitle').value=appUi.tournament?.name||'';
+}
+function renderExtras(){renderTournament();renderPoll();renderNotices();checkForUpdate();}
+
+// --- USERS & BLOCKING ---
+function registerUser(u){
+ if(!u||u.isAnonymous||!fbDb)return;
+ fbDb.ref('users/'+u.uid).set({name:u.displayName||'',email:u.email||'',lastSeen:Date.now()}).catch(e=>console.warn('User record:',e));
+}
+async function loadUsers(){
+ if(!isAdmin())return;
+ try{
+  const users=(await fbDb.ref('users').once('value')).val()||{},blocked=(await fbDb.ref('blocked').once('value')).val()||{};
+  $('userList').innerHTML=`<p><b>${Object.keys(users).length}</b> signed-in users</p>`+Object.entries(users).sort((a,b)=>b[1].lastSeen-a[1].lastSeen).map(([id,x])=>`<div class="batrow"><span style="overflow-wrap:anywhere">${esc(x.name)}<br><small class="muted">${esc(x.email)}</small></span>${x.email===ADMIN_EMAIL?'<b>👑</b>':`<button class="outline" data-uid="${esc(id)}">${blocked[id]?'Unblock':'Block'}</button>`}</div>`).join('');
+  $('userList').querySelectorAll('[data-uid]').forEach(b=>b.onclick=async()=>{
+   try{await fbDb.ref('blocked/'+b.dataset.uid).set(blocked[b.dataset.uid]?null:true);loadUsers();}
+   catch(e){console.warn(e);toast('Could not update user');}
+  });
+ }catch(e){console.warn(e);toast('Could not load users. Check database rules.');}
+}
+
+// --- ANDROID BACK BUTTON ---
+function handleBack(app){
+ if($('modal').classList.contains('open'))return closeModal();
+ const active=document.querySelector('.screen.active')?.id;
+ if(active&&active!=='home'){
+  if(active==='viewer')detachViewerListener();
+  return show(screenStack.length>1?screenStack[screenStack.length-2]:'home',true);
+ }
+ if(Date.now()-backTapAt<=2000)return app.exitApp();
+ backTapAt=Date.now();toast('Press back again to exit');
+}
+const nativeApp=window.Capacitor?.isNativePlatform?.()?window.Capacitor.Plugins?.App:null;
+if(nativeApp)nativeApp.addListener('backButton',()=>handleBack(nativeApp));
+
+applyTheme(localStorage.getItem('gcm_theme'));
+if(fbAuth)fbAuth.onAuthStateChanged(u=>{registerUser(u);pollId=null;renderPoll();});
+renderExtras();
 </script>
 </body></html>
