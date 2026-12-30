@@ -8,8 +8,6 @@
 <link rel="icon" type="image/png" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2226%22%20fill%3D%22%23111%22%2F%3E%3Cpath%20d%3D%22M35%2094%2078%2025l13%208-43%2069z%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22m76%2025%208-13%2013%208-8%2013z%22%20fill%3D%22%23ddd%22%2F%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%2288%22%20r%3D%2220%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M77%2075q22%2013%2022%2027M73%2084q17%2010%2017%2022%22%20fill%3D%22none%22%20stroke%3D%22%23c22%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M28%20104h72%22%20stroke%3D%22%23777%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2226%22%20fill%3D%22%23111%22%2F%3E%3Cpath%20d%3D%22M35%2094%2078%2025l13%208-43%2069z%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22m76%2025%208-13%2013%208-8%2013z%22%20fill%3D%22%23ddd%22%2F%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%2288%22%20r%3D%2220%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M77%2075q22%2013%2022%2027M73%2084q17%2010%2017%2022%22%20fill%3D%22none%22%20stroke%3D%22%23c22%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M28%20104h72%22%20stroke%3D%22%23777%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%3C/svg%3E">
 <style>
-@font-face{font-family:Poppins;src:url(fonts/Poppins-Regular.ttf);font-weight:400}
-@font-face{font-family:Poppins;src:url(fonts/Poppins-Bold.ttf);font-weight:600 900}
 :root{
  --ink:#111;--muted:#686868;--line:#e5e5e5;--soft:#f4f4f4;--white:#fff;--black:#111;--radius:18px;
  --ease-spring:cubic-bezier(0.22,1,0.36,1);
@@ -18,7 +16,7 @@
  --safe-top:env(safe-area-inset-top,0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#fff;color:var(--ink);font-family:Poppins,Arial,sans-serif;overflow-x:hidden}
+body{margin:0;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
 button,input,select,textarea{font:inherit}
 button{
  cursor:pointer;border:0;border-radius:14px;padding:13px 16px;font-weight:700;
@@ -252,12 +250,8 @@ footer{text-align:center;color:#aaa;font-size:11px;padding:25px 0 5px}
  #scorecard * { color:#000 !important; }
 }
 
-body[data-theme=blue]{--ink:#14325c;--black:#14325c;--soft:#edf2f9;--line:#d9e2ef}
-body[data-theme=green]{--ink:#14503a;--black:#14503a;--soft:#ecf5f0;--line:#d7e8df}
-body[data-theme=purple]{--ink:#40276b;--black:#40276b;--soft:#f2eef9;--line:#e2daef}
 .primary:hover{background:var(--ink)}
 .account-card>div{min-width:0;overflow-wrap:anywhere}
-@media (max-width:420px){header .brand{font-size:15px}header .credit-badge{font-size:8px;letter-spacing:0}}
 </style>
 <script src="https://www.gstatic.com/firebasejs/11.6.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/11.6.0/firebase-auth-compat.js"></script>
@@ -1148,7 +1142,7 @@ function renderAppUi(){
  h.textContent=appUi.home?.heading||defaultHero[0];
  t.textContent=appUi.home?.text||defaultHero[1];
  FEATURES.forEach(([key,,action])=>{
-  const button=document.querySelector(`#home button[onclick="${action}"]`);
+  const button=document.querySelector(`button[onclick="${action}"]`);
   if(button)button.style.display=appUi.home?.hide?.[key]?'none':'';
  });
  const pages=Object.entries(appUi.pages||{});
@@ -1691,7 +1685,7 @@ function ensureBowl(p){
   match.bowlers[p]={r:0,w:0,b:0,dots:0};
  }
 }
-function swapBat(){let t=match.striker;match.striker=match.nonStriker;match.nonStriker=t}
+function swapBat(){if(match.rules?.lastMan&&(match.striker==='—'||match.nonStriker==='—'))return;let t=match.striker;match.striker=match.nonStriker;match.nonStriker=t}
 function manualSwapBat(){
  if(!match)return;
  if(!match.striker||!match.nonStriker||match.striker==='—'||match.nonStriker==='—')return toast('Both batting positions must be filled');
@@ -1809,13 +1803,13 @@ function applyNoBall(extraRuns){
 
 function openWicketModal(){
  if(!match)return;
- let maxWickets=match.teams[match.batting].players.length-1;
+ let maxWickets=match.teams[match.batting].players.length-(match.rules?.lastMan?0:1);
  if(match.wickets>=maxWickets)return toast('All out!');
  let choices=match.teams[match.batting].players.filter(p=>p!==match.striker&&p!==match.nonStriker&&!match.outPlayers.includes(p));
  openModal(`
   <h3>Wicket Fallen!</h3>
   <p>Select who got out and the next batsman:</p>
-  <div class="field"><label>WHO IS OUT?</label><select id="whoOut"><option value="striker">${esc(match.striker)} (Striker)</option><option value="nonStriker">${esc(match.nonStriker)} (Non-Striker)</option></select></div>
+  <div class="field"><label>WHO IS OUT?</label><select id="whoOut"><option value="striker">${esc(match.striker)} (Striker)</option>${match.nonStriker==='—'?'':`<option value="nonStriker">${esc(match.nonStriker)} (Non-Striker)</option>`}</select></div>
   <div class="field"><label>WICKET TYPE</label><select id="wType" onchange="document.getElementById('runOutRunsWrap').style.display=this.value==='runout'?'grid':'none'"><option value="bowler">Bowled / Caught / LBW / Stumped (Bowler credit)</option><option value="runout">Run Out (No bowler credit)</option></select></div>
   <div class="field" id="runOutRunsWrap" style="display:none"><label>RUNS COMPLETED BEFORE RUN OUT</label><select id="runOutRuns"><option value="0">0 runs</option><option value="1">1 run</option><option value="2">2 runs</option><option value="3">3 runs</option></select></div>
   ${choices.length?`<div class="field"><label>NEXT BATSMAN</label><select id="nextBat">${choices.map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join('')}</select></div>`:'<p class="muted">Last man standing — innings will end.</p>'}
@@ -1849,11 +1843,12 @@ function confirmWicket(){
  match.partnershipRuns=0;match.partnershipBalls=0;
  if(nextBat){ensureBat(nextBat);if(who==='striker')match.striker=nextBat;else match.nonStriker=nextBat}
  else if(who==='striker')match.striker='—';else match.nonStriker='—';
+ if(match.rules?.lastMan&&match.striker==='—'){match.striker=match.nonStriker;match.nonStriker='—';}
  afterBall(true,true);
 }
 
 function afterBall(isLegal,shouldBump=false){
- let maxWickets=match.teams[match.batting].players.length-1;
+ let maxWickets=match.teams[match.batting].players.length-(match.rules?.lastMan?0:1);
  let inningsOver=(match.target!==null&&match.runs>=match.target)||match.balls>=match.oversLimit*6||match.wickets>=maxWickets;
  if(isLegal&&match.balls>0&&match.balls%6===0){
   swapBat();
@@ -2569,15 +2564,6 @@ document.addEventListener('DOMContentLoaded',()=>setTimeout(dismissLoader,1500))
 setTimeout(dismissLoader,2500);
 </script>
 <script>
-// --- THEMES ---
-const THEMES=[['original','Original','#111111'],['blue','Blue','#14325c'],['green','Green','#14503a'],['purple','Purple','#40276b']];
-function applyTheme(name){
- const t=THEMES.find(x=>x[0]===name)||THEMES[0];
- document.body.dataset.theme=t[0];
- localStorage.setItem('gcm_theme',t[0]);
- $('themeList').innerHTML=THEMES.map(([k,label,c])=>`<button class="outline" style="width:100%;margin-bottom:8px;text-align:left" onclick="applyTheme('${k}')"><span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:${c};vertical-align:middle;margin-right:10px"></span>${label}${k===t[0]?' ✓':''}</button>`).join('');
-}
-
 // --- TOURNAMENT, POLL, BANNER, NOTICE, UPDATE ---
 let pollRef=null,pollId=null,pollVotes={},updateShown=false;
 const isHttps=x=>/^https:\/\//i.test(x||'');
@@ -2695,8 +2681,8 @@ function handleBack(app){
 const nativeApp=window.Capacitor?.isNativePlatform?.()?window.Capacitor.Plugins?.App:null;
 if(nativeApp)nativeApp.addListener('backButton',()=>handleBack(nativeApp));
 
-applyTheme(localStorage.getItem('gcm_theme'));
 if(fbAuth)fbAuth.onAuthStateChanged(u=>{registerUser(u);pollId=null;renderPoll();});
 renderExtras();
 </script>
+<script src="features.js"></script>
 </body></html>
