@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "736986708221",
+    "firebase_url": "https://gully-cricket-official-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "gully-cricket-official",
+    "storage_bucket": "gully-cricket-official.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:736986708221:android:457ece0c6fcb8edf2be694",
+        "android_client_info": {
+          "package_name": "com.hasnain.gullycricket"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "736986708221-8kajll57p1iqb2gls0ginhfj0tnhkidv.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.hasnain.gullycricket",
+            "certificate_hash": "6d47a5c3c55f0e5b14088d45fa34ac59867d107c"
+          }
+        },
+        {
+          "client_id": "736986708221-g75s51jrialaqr094ikas7v05jjfsek9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCT78CYUlBSjJmv0-VN_eXaViffw7uh1Qs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "736986708221-g75s51jrialaqr094ikas7v05jjfsek9.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

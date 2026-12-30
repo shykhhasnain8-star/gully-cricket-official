@@ -1,0 +1,20 @@
+{
+  "rules": {
+    "appConfig": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email === 'shykhhasnain8@gmail.com' && auth.token.email_verified === true"
+    },
+    "matches": {
+      "$matchId": {
+        ".read": "auth != null",
+        ".write": "auth != null && (!data.exists() || data.child('meta/ownerUid').val() === auth.uid) && newData.child('meta/ownerUid').val() === auth.uid"
+      }
+    },
+    "playerAccounts": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    }
+  }
+}

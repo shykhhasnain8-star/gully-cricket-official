@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - google-signin-admin
 
 jobs:
   build:
@@ -35,6 +36,12 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
+      - name: Configure Firebase, Google sign-in and version
+        run: |
+          cp google-services.json android/app/google-services.json
+          sed -i 's/ext {/ext {\n    rgcfaIncludeGoogle = true/' android/variables.gradle
+          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/" android/app/build.gradle
+
       - name: Generate app icons
         run: npx capacitor-assets generate --android
 
@@ -43,6 +50,18 @@ jobs:
 
       - name: Build APK
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+
+      - name: Sign APK with the permanent key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          test -n "$KEYSTORE_BASE64" && test -n "$KEYSTORE_PASSWORD" || { echo "Signing secrets are missing"; exit 1; }
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/key.p12"
+          SIGNER="$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)/apksigner"
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          "$SIGNER" sign --ks "$RUNNER_TEMP/key.p12" --ks-key-alias gully --ks-pass env:KEYSTORE_PASSWORD "$APK"
+          "$SIGNER" verify --print-certs "$APK"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
