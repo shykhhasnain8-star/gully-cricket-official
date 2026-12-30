@@ -509,3 +509,20 @@ const basePoll=renderPoll;window.renderPoll=function(){basePoll();tidyHome();};
 const baseNews=renderAnnouncement;window.renderAnnouncement=function(){baseNews();tidyHome();};
 $('home').insertBefore($('pollCard'),$('home').firstElementChild);
 tidyHome();
+
+// ---------- custom overs ----------
+const baseStep=renderStep;
+window.renderStep=function(){
+ baseStep();
+ const select=step===0&&$('overs');
+ if(!select)return;
+ const listed=[...select.options].some(o=>+o.value===draft.overs);
+ select.add(new Option('Custom...','0'));
+ select.insertAdjacentHTML('afterend','<input id="customOvers" type="number" min="1" max="100" step="1" inputmode="numeric" placeholder="Type overs (1-100)" style="display:none;margin-top:8px">');
+ const box=$('customOvers'),custom=select.options[select.options.length-1];
+ const toggle=()=>{box.style.display=select.selectedOptions[0]===custom?'':'none';};
+ box.oninput=()=>{custom.value=box.value||'0';};
+ select.onchange=toggle;
+ if(!listed){custom.value=box.value=draft.overs;custom.selected=true;}
+ toggle();
+};

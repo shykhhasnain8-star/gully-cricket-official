@@ -1629,6 +1629,7 @@ function nextStep(){
   draft.aName=$('aName').value.trim()||'Team A';
   draft.bName=$('bName').value.trim()||'Team B';
   draft.overs=+$('overs').value;
+  if(!Number.isInteger(draft.overs)||draft.overs<1||draft.overs>100)return toast('Enter overs between 1 and 100');
   if(draft.aName.toLowerCase()===draft.bName.toLowerCase())return toast('Team names must be different');
  }
  if(step===1&&draft.a.length<2)return toast('Select at least 2 players for '+draft.aName);
